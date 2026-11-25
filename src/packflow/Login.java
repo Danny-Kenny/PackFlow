@@ -84,6 +84,7 @@ public class Login extends javax.swing.JFrame {
         jButton2.setForeground(new java.awt.Color(201, 162, 39));
         jButton2.setText("Olvide mi contraseña");
         jButton2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0));
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/packflow_login.png"))); // NOI18N
@@ -174,12 +175,18 @@ public class Login extends javax.swing.JFrame {
         
         Sign_Up registro = new Sign_Up();
         registro.show();
+        Contenedor ruta = new Contenedor();
+        ruta.show();
         
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jPasswordField1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
