@@ -8,13 +8,18 @@ package packflow;
  *
  * @author Danny
  */
+
 public class Inicio extends javax.swing.JPanel {
 
     /**
      * Creates new form Inicio
      */
-    public Inicio() {
+    private Contenedor contenedor;
+    
+    public Inicio(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
+        cargarAcciones();
     }
 
     /**
@@ -94,6 +99,32 @@ public class Inicio extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void mostrarPanel(javax.swing.JPanel panel){
+        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.removeAll();
+        jPanel3.add(panel, java.awt.BorderLayout.CENTER);
+        jPanel3.revalidate();
+        jPanel3.repaint();
+    }
+   
+    private void cargarAcciones(){
+        String rol = Sesion.getRol();
+        if (rol == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            Sesion.cerrarSesion();
+            Login login = new Login();
+            login.setVisible(true);
+            return;
+        }
+        
+        switch (rol) {
+            case "Mostrador" -> mostrarPanel(new Ser_Mostrador(contenedor));
+            case "Bodega" -> mostrarPanel(new Ser_Bodega(contenedor));
+            case "Coordinador" -> mostrarPanel(new Ser_Coordi(contenedor));
+            case "Repartidor" -> mostrarPanel(new Ser_Repart(contenedor));
+            case "Administrador" -> mostrarPanel(new Ser_Adm(contenedor));
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

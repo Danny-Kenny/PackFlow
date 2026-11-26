@@ -13,8 +13,11 @@ public class Ser_Mostrador extends javax.swing.JPanel {
     /**
      * Creates new form Ser_Mostrador
      */
-    public Ser_Mostrador() {
+    private Contenedor contenedor;
+    
+    public Ser_Mostrador(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
     }
 
     /**
@@ -26,17 +29,12 @@ public class Ser_Mostrador extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel2 = new javax.swing.JLabel();
         jButton5 = new javax.swing.JButton();
         jButton10 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(246, 243, 234));
-
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel2.setText("Servicios de Mostrador");
 
         jButton5.setBackground(new java.awt.Color(77, 182, 172));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -49,19 +47,22 @@ public class Ser_Mostrador extends javax.swing.JPanel {
         jButton10.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton10.setForeground(new java.awt.Color(38, 50, 56));
         jButton10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/cotizar.png"))); // NOI18N
-        jButton10.setText("Cotizar");
+        jButton10.setText(" Cotizar");
+        jButton10.addActionListener(this::jButton10ActionPerformed);
 
         jButton6.setBackground(new java.awt.Color(77, 182, 172));
         jButton6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton6.setForeground(new java.awt.Color(38, 50, 56));
         jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/incidencia.png"))); // NOI18N
-        jButton6.setText("Incidencia");
+        jButton6.setText("  Incidencia");
+        jButton6.addActionListener(this::jButton6ActionPerformed);
 
         jButton11.setBackground(new java.awt.Color(77, 182, 172));
         jButton11.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton11.setForeground(new java.awt.Color(38, 50, 56));
         jButton11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/historial.png"))); // NOI18N
-        jButton11.setText("Estado");
+        jButton11.setText("  Estado");
+        jButton11.addActionListener(this::jButton11ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -69,24 +70,19 @@ public class Ser_Mostrador extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jButton5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton10, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jButton5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton10, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2)
-                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton5)
                     .addComponent(jButton10))
@@ -99,8 +95,20 @@ public class Ser_Mostrador extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
+        contenedor.mostrarPanel(new C_Envio());
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+        contenedor.mostrarPanel(new Cotizacion());
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        contenedor.mostrarPanel(new Incidencias_gener());
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+        contenedor.mostrarPanel(new Busqueda());
+    }//GEN-LAST:event_jButton11ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -108,6 +116,5 @@ public class Ser_Mostrador extends javax.swing.JPanel {
     private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
-    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

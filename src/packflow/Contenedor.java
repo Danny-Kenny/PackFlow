@@ -4,6 +4,8 @@
  */
 package packflow;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author lenovo
@@ -17,8 +19,9 @@ public class Contenedor extends javax.swing.JFrame {
      */
     public Contenedor() {
         initComponents();
+        jScrollPane1.getVerticalScrollBar().setUnitIncrement(16);
         this.setLocationRelativeTo(null);
-        mostrarPanel(new Paquete_Ruta());        
+        configurarRol();
     }
 
     /**
@@ -52,22 +55,26 @@ public class Contenedor extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(246, 243, 234));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/home.png"))); // NOI18N
         jButton1.setText("Inicio");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(0, 105, 92));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(246, 243, 234));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/salir.png"))); // NOI18N
         jButton2.setText("Cerrar Sesion");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(0, 105, 92));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(246, 243, 234));
         jButton3.setText("Cotizar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setBackground(new java.awt.Color(0, 105, 92));
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton4.setForeground(new java.awt.Color(246, 243, 234));
         jButton4.setText("Crear servicio");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -120,6 +127,59 @@ public class Contenedor extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        configurarRol();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        int confirma = JOptionPane.showConfirmDialog(this, "¿Seguro que desea cerrar la sesión?", "Cerrar Sesión", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        
+        if (confirma == JOptionPane.YES_OPTION){
+            Sesion.cerrarSesion();
+            Login login = new Login();
+            login.setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        String rol = Sesion.getRol();
+        if (rol == null) {
+            JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", JOptionPane.INFORMATION_MESSAGE);
+            Sesion.cerrarSesion();
+            Login login = new Login();
+            login.setVisible(true);
+            this.dispose();
+            return;
+        }
+        
+        switch (rol){
+            case "Mostrador" -> mostrarPanel(new C_Envio());
+            case "Coordinador" -> mostrarPanel(new Paquete_Ruta());
+            case "Repartidor" -> mostrarPanel(new Entregas());
+            case "Administrador" -> mostrarPanel(new Reportes_Adm());
+        }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        String rol = Sesion.getRol();
+        if (rol == null) {
+            JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", JOptionPane.INFORMATION_MESSAGE);
+            Sesion.cerrarSesion();
+            Login login = new Login();
+            login.setVisible(true);
+            this.dispose();
+            return;
+        }
+        
+        switch (rol) {
+            case "Mostrador" -> mostrarPanel(new Cotizacion());
+            case "Coordinador" -> mostrarPanel(new Entregas());
+            case "Repartidor" -> mostrarPanel(new Incidencias_gener());
+            case "Administrador" -> mostrarPanel(new Sign_Up());
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -146,11 +206,52 @@ public class Contenedor extends javax.swing.JFrame {
     }
 
     public void mostrarPanel(javax.swing.JPanel panel){
+        javax.swing.JPanel wrapper = new javax.swing.JPanel(new java.awt.GridBagLayout());
+        wrapper.setBackground(new java.awt.Color(246, 243, 234));
+        wrapper.add(panel);
+        
         jScrollPane1.setViewportView(panel);
+        jScrollPane1.getVerticalScrollBar().setValue(0);
+        jScrollPane1.getHorizontalScrollBar().setValue(0);
         jScrollPane1.revalidate();
         jScrollPane1.repaint();
     } 
     
+    private void configurarRol(){
+        String rol = Sesion.getRol();
+        if (rol == null) {
+            JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", JOptionPane.INFORMATION_MESSAGE);
+            Sesion.cerrarSesion();
+            Login login = new Login();
+            login.setVisible(true);
+            this.dispose();
+            return;
+        }
+        
+        switch (rol){
+            case "Mostrador" -> {
+                jButton3.setText("Cotizar");
+                jButton4.setText("Crear Servicio");
+            }
+            case "Bodega" -> {
+                jButton4.setVisible(false);
+                jButton3.setVisible(false);
+            }
+            case "Coordinador" ->{
+                jButton4.setText("Asignar Ruta");
+                jButton3.setText("Entregas");
+            }
+            case "Repartidor" -> {
+                jButton4.setText("Entregas");
+                jButton3.setText("Incidencias");
+            }
+            case "Administrador" ->{
+                jButton4.setText("Reportes");
+                jButton3.setText("Usuarios");
+            }
+        }
+        mostrarPanel(new Inicio(this));
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
