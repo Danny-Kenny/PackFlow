@@ -8,6 +8,8 @@ package packflow;
  *
  * @author lenovo
  */
+import javax.swing.JOptionPane;
+
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
@@ -15,8 +17,16 @@ public class Login extends javax.swing.JFrame {
     /**
      * Creates new form Login
      */
+    private boolean passVisible = false;
+    private char caracterOriginal;
+    
     public Login() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        caracterOriginal = jPasswordField1.getEchoChar();
+        jButton2.setVisible(false);  
+        
+        MuestraText.poner(jTextField1, "usuario@packflow.com");        
     }
 
     /**
@@ -70,7 +80,6 @@ public class Login extends javax.swing.JFrame {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 19)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(74, 71, 65));
-        jTextField1.setText("jTextField1");
 
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
@@ -92,11 +101,11 @@ public class Login extends javax.swing.JFrame {
         jPasswordField1.setBackground(new java.awt.Color(246, 243, 234));
         jPasswordField1.setFont(new java.awt.Font("Segoe UI", 0, 19)); // NOI18N
         jPasswordField1.setForeground(new java.awt.Color(74, 71, 65));
-        jPasswordField1.setText("jPasswordField1");
         jPasswordField1.addActionListener(this::jPasswordField1ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(243, 246, 234));
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -172,11 +181,23 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String mail = jTextField1.getText().trim();
+        String password = new String(jPasswordField1.getPassword());
         
-        Sign_Up registro = new Sign_Up();
-        registro.show();
-        Contenedor ruta = new Contenedor();
-        ruta.show();
+        if (mail.isEmpty() || password.isEmpty()){
+            JOptionPane.showMessageDialog(this,"Ingrese su correo y contrasñea", "Campos vacios", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        GestorSelects consulta = new GestorSelects();
+        if (consulta.iniciarLogin(mail, password)){
+            JOptionPane.showMessageDialog(this, "Bienvenido " + Sesion.getNombreUser() + "(" + Sesion.getRol() + ")");
+            Contenedor contene = new Contenedor();
+            contene.setVisible(true);
+            this.dispose();
+        } else {
+            jPasswordField1.setText("");
+        }
         
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -187,6 +208,18 @@ public class Login extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (passVisible){
+            jPasswordField1.setEchoChar(caracterOriginal);
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojo.png")));
+            passVisible = false;
+        } else {
+            jPasswordField1.setEchoChar((char)0);
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png")));
+            passVisible = true;
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
