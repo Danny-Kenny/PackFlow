@@ -13,8 +13,29 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
     /**
      * Creates new form C_Envio_Paquete
      */
-    public C_Envio_Paquete() {
+    private Contenedor contenedor;
+    private int idPrecio = -1;
+    private double calcPeso, calcLargo, calcAncho, calcAlto, calcPesoVol;
+    private double calcValZona, calcExceso, calcManejo, calcTotal;
+    
+    public C_Envio_Paquete(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
+        
+        MuestraText.poner(jTextField1, "5 kg");
+        MuestraText.poner(jTextField2, "30 cm");
+        MuestraText.poner(jTextField3, "20 cm");
+        MuestraText.poner(jTextField4, "15 cm");
+        
+        jLabel17.setText("---");
+        jLabel18.setText("---");
+        jLabel19.setText("---");
+        jLabel20.setText("---");
+        jLabel21.setText("---");
+        jLabel22.setText("$ 0.00");
+        
+        jButton2.setEnabled(false); // Recibo
+        jButton3.setEnabled(false); // Factura
     }
 
     /**
@@ -77,6 +98,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(38, 50, 56));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Caja", "Sobre", "Personalizado" }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
         jLabel2.setBackground(new java.awt.Color(246, 243, 234));
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -143,6 +165,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Calcular");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ancho_envio.png"))); // NOI18N
@@ -307,12 +330,14 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/recibo.png"))); // NOI18N
         jButton2.setText("Recibo");
         jButton2.setToolTipText("");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(77, 182, 172));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton3.setForeground(new java.awt.Color(38, 50, 56));
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/factura.png"))); // NOI18N
         jButton3.setText("Factura");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -385,6 +410,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
 
         jButton4.setBackground(new java.awt.Color(246, 243, 234));
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/regresa.png"))); // NOI18N
+        jButton4.addActionListener(this::jButton4ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -444,7 +470,181 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        String tipo = jComboBox1.getSelectedItem().toString();
+        boolean esSobre = tipo.equalsIgnoreCase("Sobre");
 
+        jLabel3.setVisible(!esSobre);
+        jLabel4.setVisible(!esSobre);
+        jLabel5.setVisible(!esSobre);
+        jTextField2.setVisible(!esSobre);
+        jTextField3.setVisible(!esSobre);
+        jTextField4.setVisible(!esSobre);
+
+        if (esSobre) {
+            jTextField2.setText("0");
+            jTextField3.setText("0");
+            jTextField4.setText("0");
+        } else {
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jTextField4.setText("");
+        }
+
+        jButton2.setEnabled(false);
+        jButton3.setEnabled(false);
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String tipoPaq   = jComboBox1.getSelectedItem().toString();
+        String prioridad = jComboBox2.getSelectedItem().toString();
+        String manejo    = jComboBox3.getSelectedItem().toString();
+
+        String txtPeso  = jTextField1.getText().trim();
+        String txtLargo = jTextField2.getText().trim();
+        String txtAncho = jTextField3.getText().trim();
+        String txtAlto  = jTextField4.getText().trim();
+
+        if (txtPeso.isEmpty() || txtLargo.isEmpty() || txtAncho.isEmpty() || txtAlto.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Completa el peso y las dimensiones del paquete.",
+                    "Campos vacíos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            calcPeso  = Double.parseDouble(txtPeso);
+            calcLargo = Double.parseDouble(txtLargo);
+            calcAncho = Double.parseDouble(txtAncho);
+            calcAlto  = Double.parseDouble(txtAlto);
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ingresa solo valores numéricos en peso y medidas.",
+                    "Dato inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (calcPeso <= 0 || calcLargo < 0 || calcAncho < 0 || calcAlto < 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "El peso debe ser mayor a 0 y las medidas no pueden ser negativas.",
+                    "Dato inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Consultar tarifa base del C.P. de destino guardado en EnvioTemp
+        GestorSelects gestorSel = new GestorSelects();
+        java.util.Map<String, String> tarifa = gestorSel.obtenerTarifaPorCP(EnvioTemp.cpDes);
+
+        if (tarifa == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Por el momento no se tiene servicio en el C.P. destino (" + EnvioTemp.cpDes + ").",
+                    "Sin cobertura", javax.swing.JOptionPane.WARNING_MESSAGE);
+            jButton2.setEnabled(false);
+            jButton3.setEnabled(false);
+            return;
+        }
+
+        idPrecio = Integer.parseInt(tarifa.get("idPrecio"));
+        double pesoBase     = Double.parseDouble(tarifa.get("pesoBase"));
+        double precioBase   = Double.parseDouble(tarifa.get("precioBase"));
+        double tarifaExceso = Double.parseDouble(tarifa.get("excesoPeso"));
+        double tarifaManejo = Double.parseDouble(tarifa.get("costoManejo"));
+
+        if (tipoPaq.equalsIgnoreCase("Sobre")) {
+            calcLargo = 0;
+            calcAncho = 0;
+            calcAlto = 0;
+            calcPesoVol = 0;
+        } else {
+            calcPesoVol = Math.round(((calcLargo * calcAncho * calcAlto) / 5000.0) * 100.0) / 100.0;
+        }
+
+        double pesoCobrar = Math.max(calcPeso, calcPesoVol);
+        calcExceso = (pesoCobrar > pesoBase)
+                ? Math.round(((pesoCobrar - pesoBase) * tarifaExceso) * 100.0) / 100.0
+                : 0.0;
+
+        calcValZona = switch (prioridad) {
+            case "Express"   -> Math.round((precioBase * 1.08) * 100.0) / 100.0;
+            case "Mismo Día" -> Math.round((precioBase * 1.16) * 100.0) / 100.0;
+            default          -> precioBase;
+        };
+
+        calcManejo = switch (manejo) {
+            case "Frágil"    -> Math.round((tarifaManejo * 1.05) * 100.0) / 100.0;
+            case "Peligroso" -> Math.round((tarifaManejo * 1.10) * 100.0) / 100.0;
+            default          -> tarifaManejo;
+        };
+
+        calcTotal = Math.round((calcValZona + calcExceso + calcManejo) * 100.0) / 100.0;
+
+        // Mostrar desglose en la derecha
+        jLabel17.setText(tarifa.get("zona"));
+        jLabel18.setText(String.format("%.2f kg", calcPesoVol));
+        jLabel19.setText(String.format("$ %.2f", calcValZona));
+        jLabel20.setText(String.format("$ %.2f", calcExceso));
+        jLabel21.setText(String.format("$ %.2f", calcManejo));
+        jLabel22.setText(String.format("$ %.2f MXN", calcTotal));
+
+        // Habilitar Recibo siempre, y Factura solo si marcó RFC en el paso anterior
+        jButton2.setEnabled(true);
+        jButton3.setEnabled(EnvioTemp.requiereFactura);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        guardarEnvio("Recibo");
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        guardarEnvio("Factura");
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        int confirma = javax.swing.JOptionPane.showConfirmDialog(this,
+                "¿Seguro que deseas cancelar el envío? Se perderán los datos capturados.",
+                "Cancelar Envío", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.WARNING_MESSAGE);
+
+        if (confirma == javax.swing.JOptionPane.YES_OPTION) {
+            EnvioTemp.limpiar();
+            contenedor.mostrarPanel(new Inicio(contenedor));
+        }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+
+    private void guardarEnvio(String tipoComprobante) {
+        String tipoPaq   = jComboBox1.getSelectedItem().toString();
+        String prioridad = jComboBox2.getSelectedItem().toString();
+        String manejo    = jComboBox3.getSelectedItem().toString();
+
+        // Generar PIN aleatorio de 4 dígitos y encriptarlo con BCrypt para la BD
+        int numeroPin = 1000 + new java.util.Random().nextInt(9000);
+        String pinPlano = String.valueOf(numeroPin);
+        String pinHash  = org.mindrot.jbcrypt.BCrypt.hashpw(pinPlano, org.mindrot.jbcrypt.BCrypt.gensalt());
+
+        GestorInserts gestorIns = new GestorInserts();
+        String guiaGenerada = gestorIns.registrarEnvioMostrador(
+                idPrecio, calcPeso, calcLargo, calcAncho, calcAlto,
+                calcPesoVol, calcValZona, calcExceso, calcManejo, calcTotal,
+                pinHash, tipoPaq, prioridad, manejo, Sesion.getUsuario()
+        );
+
+        if (guiaGenerada != null) {
+            String resumen = tipoComprobante.toUpperCase() + " GENERADO\n\n"
+                    + "Número de Guía: " + guiaGenerada + "\n"
+                    + "PIN de Entrega: " + pinPlano + " (compartir solo con el cliente)\n"
+                    + "Remitente: " + EnvioTemp.nomRem + "\n"
+                    + "Destinatario: " + EnvioTemp.nomDes + "\n"
+                    + (EnvioTemp.requiereFactura ? "RFC Facturación: " + EnvioTemp.rfcRem + "\n" : "")
+                    + String.format("Total Pagado: $ %.2f MXN", calcTotal);
+
+            javax.swing.JOptionPane.showMessageDialog(this, resumen,
+                    "Envío Registrado Exitosamente", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+            EnvioTemp.limpiar();
+            contenedor.mostrarPanel(new Inicio(contenedor));
+        }
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

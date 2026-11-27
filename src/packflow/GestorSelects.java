@@ -15,6 +15,8 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import org.mindrot.jbcrypt.BCrypt;
+import java.util.HashMap;
+import java.util.Map;
 
 public class GestorSelects {
     PackFlow BD = new PackFlow();
@@ -68,4 +70,106 @@ public class GestorSelects {
             return false;
         }
     }  
+    
+    public DefaultTableModel listarEnviosActivos() {
+        String[] columnas = {
+            "No. Guía", "Remitente", "Teléfono", "Fecha Envío",
+            "Estado", "Fecha Entrega", "Repartidor", "Pines Disp."
+        };
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+        String sql = "{CALL pa_listar_envios_activos()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+
+            while (rs.next()) {
+                String fechaEntrega = rs.getString("Fecha_Entrega_Env");
+                Object[] fila = {
+                    rs.getString("Guia_Env"),
+                    rs.getString("Nombre_Rem"),
+                    rs.getString("Telf_Rem"),
+                    rs.getString("Fecha_Env"),
+                    rs.getString("Estado_Env"),
+                    (fechaEntrega != null) ? fechaEntrega : "Pendiente",
+                    rs.getString("Repartidor"),
+                    rs.getInt("Pines_Disponibles")
+                };
+                modelo.addRow(fila);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar envíos activos: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+
+        return modelo;
+    }
+    
+    public Map<String, String> buscarEnvioPorGuia(String guia) {
+        String sql = "{CALL pa_buscar_envio_guia(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, guia);
+
+            try (ResultSet rs = star.executeQuery()) {
+                if (rs.next()) {
+                    Map<String, String> datos = new HashMap<>();
+
+                    datos.put("fechaEnvio", rs.getString("Fecha_Env"));
+                    datos.put("tiempoEnvio", rs.getString("Prioridad_Env")
+                            + " (" + rs.getInt("Dias_Transcurridos") + " días)");
+                    datos.put("estado", rs.getString("Estado_Env"));
+
+                    String detalle = "=== TICKETS REPORTADOS ===\n"
+                            + rs.getString("Tickets_Reportados") + "\n\n"
+                            + "=== DETALLE DEL ENVÍO ===\n"
+                            + "Paquete: " + rs.getString("TipoPaq_Env")
+                            + " | Trato: " + rs.getString("Trato_Env") + "\n"
+                            + "Total: $" + String.format("%.2f", rs.getDouble("Total_Cot")) + " MXN\n"
+                            + "Pines disponibles: " + rs.getInt("Pines_Disponibles") + "\n\n"
+                            + "=== LOGÍSTICA Y CONTACTO ===\n"
+                            + "Remitente: " + rs.getString("Nombre_Rem") + " (" + rs.getString("Telf_Rem") + ")\n"
+                            + "Destinatario: " + rs.getString("Nombre_Des") + " (" + rs.getString("Telf_Des") + ")\n"
+                            + "Destino: " + rs.getString("Dirrecion_Des") + ", C.P. " + rs.getString("CP_Des") + "\n"
+                            + "Ruta: " + rs.getString("Folio_Rut") + " | Vehículo: " + rs.getString("Placa_Veh") + "\n"
+                            + "Repartidor: " + rs.getString("Repartidor") + "\n"
+                            + "Bodega: " + rs.getString("Ubicacion_Bodega");
+
+                    datos.put("detalle", detalle);
+                    return datos;
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al buscar la guía: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+
+        return null;
+    }
+    
+    public Map<String, String> obtenerTarifaPorCP(String cp) {
+        String sql = "{CALL pa_obtener_tarifa_cp(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, cp);
+
+            try (ResultSet rs = star.executeQuery()) {
+                if (rs.next()) {
+                    Map<String, String> tarifa = new HashMap<>();
+                    tarifa.put("idPrecio", rs.getString("ID_Precio"));
+                    tarifa.put("zona", rs.getString("NombreZona_Pre"));
+                    tarifa.put("pesoBase", rs.getString("PesoBase_Pre"));
+                    tarifa.put("precioBase", rs.getString("PrecioBase_Pre"));
+                    tarifa.put("excesoPeso", rs.getString("ExcesoPeso_Pre"));
+                    tarifa.put("costoManejo", rs.getString("CostoManejo_Pre"));
+                    return tarifa;
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al consultar tarifa: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return null;
+    }
+    
+    
 }

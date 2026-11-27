@@ -15,6 +15,10 @@ public class Incidencias_gener extends javax.swing.JPanel {
      */
     public Incidencias_gener() {
         initComponents();
+        MuestraText.poner(jTextField1, "PF-202448001");
+        MuestraText.poner(jTextField2, "RUTA-SUR-01");
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
     }
 
     /**
@@ -66,17 +70,13 @@ public class Incidencias_gener extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(38, 50, 56));
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ticket.png"))); // NOI18N
 
-        jTextField1.setEditable(false);
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
-        jTextField2.setEditable(false);
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -94,6 +94,7 @@ public class Incidencias_gener extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Generar Ticket");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -163,6 +164,46 @@ public class Incidencias_gener extends javax.swing.JPanel {
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String guia = jTextField1.getText().trim();
+        String folioRuta = jTextField2.getText().trim();
+        String tipo = jComboBox1.getSelectedItem().toString();
+        String descripcion = jTextArea1.getText().trim();
+        
+        if (guia.isEmpty() || guia.equals("PF-202448001")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ingresa el Folio de Guía del incidente.",
+                    "Campo requerido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (descripcion.isEmpty() || descripcion.equals("----")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Describe brevemente lo ocurrido en la incidencia.",
+                    "Campo requerido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (folioRuta.isEmpty() || folioRuta.equals("RUTA-SUR-01")) {
+            folioRuta = null;
+        }
+        
+        int idUsuario = Sesion.getUsuario();
+        GestorInserts gestor = new GestorInserts();
+
+        if (gestor.registrarIncidencia(tipo, descripcion, guia, idUsuario, folioRuta)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ticket generado correctamente. El envío ha sido marcado en estado 'Incidencia'.",
+                    "Incidencia Registrada", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+            // Limpiar formulario para el siguiente registro
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jComboBox1.setSelectedIndex(0);
+            jTextArea1.setText("");
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

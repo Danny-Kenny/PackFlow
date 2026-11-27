@@ -13,8 +13,28 @@ public class C_Envio extends javax.swing.JPanel {
     /**
      * Creates new form C_Envio
      */
-    public C_Envio() {
+    private Contenedor contenedor;
+    
+    public C_Envio(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
+        EnvioTemp.enProceso = true;
+        
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+        jTextArea2.setLineWrap(true);
+        jTextArea2.setWrapStyleWord(true);
+        
+        MuestraText.poner(jTextField1, "Nombre del remitente");
+        MuestraText.poner(jTextField2, "03720");
+        MuestraText.poner(jTextField3, "5512345678");
+        MuestraText.poner(jTextField4, "correo@ejemplo.com");
+        jTextField5.setText("");
+        
+        MuestraText.poner(jTextField6, "Nombre del destinatario");
+        MuestraText.poner(jTextField7, "03720");
+        MuestraText.poner(jTextField8, "5512345678");
+        MuestraText.poner(jTextField9, "correo@ejemplo.com");
     }
 
     /**
@@ -70,7 +90,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(37, 50, 56));
@@ -92,7 +111,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField2.setText("jTextField2");
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -102,7 +120,7 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField3.setText("jTextField3");
+        jTextField3.setToolTipText("");
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(37, 50, 56));
@@ -111,17 +129,16 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField4.setText("jTextField4");
 
         jTextField5.setEditable(false);
         jTextField5.setBackground(new java.awt.Color(246, 243, 234));
         jTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField5.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField5.setText("jTextField5");
 
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox1.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox1.setText("RFC (Si requiere factura)");
+        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -133,16 +150,16 @@ public class C_Envio extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextField5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 382, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4))
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(jTextField5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 382, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addContainerGap(12, Short.MAX_VALUE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -192,7 +209,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField6.setBackground(new java.awt.Color(246, 243, 234));
         jTextField6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField6.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField6.setText("jTextField1");
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(37, 50, 56));
@@ -214,7 +230,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField7.setBackground(new java.awt.Color(246, 243, 234));
         jTextField7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField7.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField7.setText("jTextField2");
         jTextField7.addActionListener(this::jTextField7ActionPerformed);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -224,7 +239,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField8.setBackground(new java.awt.Color(246, 243, 234));
         jTextField8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField8.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField8.setText("jTextField3");
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(37, 50, 56));
@@ -233,7 +247,6 @@ public class C_Envio extends javax.swing.JPanel {
         jTextField9.setBackground(new java.awt.Color(246, 243, 234));
         jTextField9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField9.setForeground(new java.awt.Color(37, 50, 56));
-        jTextField9.setText("jTextField4");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -246,13 +259,13 @@ public class C_Envio extends javax.swing.JPanel {
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(jTextField8, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField9, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel11))))
+                            .addComponent(jLabel11)))
+                    .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -305,6 +318,7 @@ public class C_Envio extends javax.swing.JPanel {
 
         jButton2.setBackground(new java.awt.Color(246, 243, 234));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/regresa.png"))); // NOI18N
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -380,8 +394,88 @@ public class C_Envio extends javax.swing.JPanel {
     }//GEN-LAST:event_jTextField7ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String nomRem    = jTextField1.getText().trim();
+        String dirRem    = jTextArea1.getText().trim();
+        String cpRem     = jTextField2.getText().trim();
+        String telfRem   = jTextField3.getText().trim();
+        String correoRem = jTextField4.getText().trim();
+        boolean reqFact  = jCheckBox1.isSelected();
+        String rfcRem    = jTextField5.getText().trim().toUpperCase();
+
+        String nomDes    = jTextField6.getText().trim();
+        String dirDes    = jTextArea2.getText().trim();
+        String cpDes     = jTextField7.getText().trim();
+        String telfDes   = jTextField8.getText().trim();
+        String correoDes = jTextField9.getText().trim();
         
+        if (nomRem.isEmpty() || nomRem.equals("Nombre del remitente")
+                || dirRem.isEmpty() || cpRem.isEmpty() || telfRem.isEmpty() || correoRem.isEmpty()
+                || nomDes.isEmpty() || nomDes.equals("Nombre del destinatario")
+                || dirDes.isEmpty() || cpDes.isEmpty() || telfDes.isEmpty() || correoDes.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Completa todos los datos del remitente y del destinatario.",
+                    "Campos incompletos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (cpRem.length() != 5 || cpDes.length() != 5) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "El Código Postal debe tener 5 dígitos.",
+                    "Dato inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (telfRem.length() != 10 || telfDes.length() != 10) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "El teléfono debe tener exactamente 10 dígitos.",
+                    "Dato inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (reqFact && (rfcRem.length() < 12 || rfcRem.length() > 13)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ingresa un RFC válido (12 o 13 caracteres).",
+                    "RFC inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        EnvioTemp.nomRem = nomRem;
+        EnvioTemp.dirRem = dirRem;
+        EnvioTemp.cpRem = cpRem;
+        EnvioTemp.telfRem = telfRem;
+        EnvioTemp.correoRem = correoRem;
+        EnvioTemp.requiereFactura = reqFact;
+        EnvioTemp.rfcRem = reqFact ? rfcRem : null;
+
+        EnvioTemp.nomDes = nomDes;
+        EnvioTemp.dirDes = dirDes;
+        EnvioTemp.cpDes = cpDes;
+        EnvioTemp.telfDes = telfDes;
+        EnvioTemp.correoDes = correoDes;
+        
+        contenedor.mostrarPanel(new C_Envio_Paquete(contenedor));
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        if (jCheckBox1.isSelected()) {
+            jTextField5.setEditable(true);
+            jTextField5.requestFocus();
+        } else {
+            jTextField5.setEditable(false);
+            jTextField5.setText("");
+        }
+    }//GEN-LAST:event_jCheckBox1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        int confirma = javax.swing.JOptionPane.showConfirmDialog(this,
+                "¿Seguro que deseas cancelar el envío? Se perderán los datos capturados.",
+                "Cancelar Envío", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.WARNING_MESSAGE);
+
+        if (confirma == javax.swing.JOptionPane.YES_OPTION) {
+            EnvioTemp.limpiar();
+            contenedor.mostrarPanel(new Inicio(contenedor));
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -15,6 +15,13 @@ public class Busqueda extends javax.swing.JPanel {
      */
     public Busqueda() {
         initComponents();
+        jTextArea1.setEditable(false);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+        MuestraText.poner(jTextField1, "PF-202448001");  
+        
+        jTable1.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        cargarTablaActivos();
     }
 
     /**
@@ -51,10 +58,10 @@ public class Busqueda extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jButton1.setBackground(new java.awt.Color(246, 243, 234));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/busqueda.png"))); // NOI18N
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jScrollPane1.setBackground(new java.awt.Color(246, 243, 234));
         jScrollPane1.setBorder(null);
@@ -74,6 +81,11 @@ public class Busqueda extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -82,7 +94,7 @@ public class Busqueda extends javax.swing.JPanel {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel3.setText("jLabel3");
+        jLabel3.setText("---");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(38, 50, 56));
@@ -90,7 +102,7 @@ public class Busqueda extends javax.swing.JPanel {
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel5.setText("jLabel5");
+        jLabel5.setText("---");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(38, 50, 56));
@@ -102,13 +114,14 @@ public class Busqueda extends javax.swing.JPanel {
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel8.setText("jLabel8");
+        jLabel8.setText("---");
 
         jTextArea1.setBackground(new java.awt.Color(246, 243, 234));
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jTextArea1.setForeground(new java.awt.Color(38, 50, 56));
         jTextArea1.setRows(5);
+        jTextArea1.setText("---");
         jScrollPane2.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -132,10 +145,11 @@ public class Busqueda extends javax.swing.JPanel {
                             .addComponent(jLabel4)
                             .addComponent(jLabel6)
                             .addComponent(jLabel7)
-                            .addComponent(jLabel8)
                             .addComponent(jLabel2)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 161, Short.MAX_VALUE)))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -171,6 +185,58 @@ public class Busqueda extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String guia = jTextField1.getText().trim();
+        
+        if (guia.isEmpty() || guia.equals("PF-202448001")){
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ingresa un número de guía para buscar.",
+                    "Campo vacío", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        buscarGuia(guia);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila >= 0) {
+            String guia = jTable1.getValueAt(fila, 0).toString();
+            jTextField1.setText(guia);
+            buscarGuia(guia);
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void buscarGuia(String guia) {
+        GestorSelects gestor = new GestorSelects();
+        java.util.Map<String, String> info = gestor.buscarEnvioPorGuia(guia);
+
+        if (info == null) {
+            jLabel8.setText("---");
+            jLabel3.setText("---");
+            jLabel5.setText("---");
+            jTextArea1.setText("---");
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No se encontró ningún envío con la guía: " + guia,
+                    "Sin resultados", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        jLabel8.setText(info.get("fechaEnvio"));
+        jLabel3.setText(info.get("tiempoEnvio"));
+        jLabel5.setText(info.get("estado"));
+        jTextArea1.setText(info.get("detalle"));
+        jTextArea1.setCaretPosition(0);
+    }
+    
+    private void cargarTablaActivos() {
+        GestorSelects gestor = new GestorSelects();
+        jTable1.setModel(gestor.listarEnviosActivos());
+
+        int[] anchos = {120, 140, 100, 130, 110, 130, 130, 85};
+        for (int i = 0; i < anchos.length; i++) {
+            jTable1.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

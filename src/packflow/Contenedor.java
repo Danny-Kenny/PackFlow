@@ -129,9 +129,12 @@ public class Contenedor extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         configurarRol();
+        if (!confirmarSalidaEnvio()) return;
+        mostrarPanel(new Inicio(this));
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        if (!confirmarSalidaEnvio()) return;
         int confirma = JOptionPane.showConfirmDialog(this, "¿Seguro que desea cerrar la sesión?", "Cerrar Sesión", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         
         if (confirma == JOptionPane.YES_OPTION){
@@ -143,6 +146,7 @@ public class Contenedor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        if (!confirmarSalidaEnvio()) return;
         String rol = Sesion.getRol();
         if (rol == null) {
             JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", JOptionPane.INFORMATION_MESSAGE);
@@ -154,7 +158,7 @@ public class Contenedor extends javax.swing.JFrame {
         }
         
         switch (rol){
-            case "Mostrador" -> mostrarPanel(new C_Envio());
+            case "Mostrador" -> mostrarPanel(new C_Envio(this));
             case "Coordinador" -> mostrarPanel(new Paquete_Ruta());
             case "Repartidor" -> mostrarPanel(new Entregas());
             case "Administrador" -> mostrarPanel(new Reportes_Adm());
@@ -162,6 +166,7 @@ public class Contenedor extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (!confirmarSalidaEnvio()) return;
         String rol = Sesion.getRol();
         if (rol == null) {
             JOptionPane.showMessageDialog(this, "No se tienen acciones para su rol", "Informacion", JOptionPane.INFORMATION_MESSAGE);
@@ -251,6 +256,19 @@ public class Contenedor extends javax.swing.JFrame {
             }
         }
         mostrarPanel(new Inicio(this));
+    }
+    
+    private boolean confirmarSalidaEnvio() {
+        if (EnvioTemp.enProceso) {
+            int confirma = JOptionPane.showConfirmDialog(this,
+                    "Tienes un envío en proceso. ¿Deseas cancelarlo y salir?",
+                    "Cancelar Envío", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (confirma != JOptionPane.YES_OPTION) {
+                return false; // Se queda en la pantalla actual
+            }
+            EnvioTemp.limpiar();
+        }
+        return true;
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
