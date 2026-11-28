@@ -20,7 +20,14 @@ public class Incidencias_gener extends javax.swing.JPanel {
         jTextArea1.setLineWrap(true);
         jTextArea1.setWrapStyleWord(true);
     }
-
+    
+    public Incidencias_gener(String guia) {
+        this(); 
+        if (guia != null && !guia.trim().isEmpty()) {
+            jTextField1.setText(guia.trim());
+            jTextField1.setEditable(false); 
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -197,9 +204,9 @@ public class Incidencias_gener extends javax.swing.JPanel {
                     "Ticket generado correctamente. El envío ha sido marcado en estado 'Incidencia'.",
                     "Incidencia Registrada", javax.swing.JOptionPane.INFORMATION_MESSAGE);
 
-            // Limpiar formulario para el siguiente registro
             jTextField1.setText("");
             jTextField2.setText("");
+            jTextField1.setEditable(true);
             jComboBox1.setSelectedIndex(0);
             jTextArea1.setText("");
         }

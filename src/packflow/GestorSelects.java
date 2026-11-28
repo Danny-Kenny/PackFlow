@@ -171,5 +171,113 @@ public class GestorSelects {
         return null;
     }
     
+    public DefaultTableModel buscarAlmacen(String guia, String estado) {
+        String[] columnas = {"Guía", "Pasillo", "Fila", "Espacio", "Fecha Ingreso", "Fecha Salida"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+
+        String sql = "{CALL pa_buscar_almacen(?, ?)}";
+        
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            if (guia == null || guia.trim().isEmpty()) {
+                star.setNull(1, java.sql.Types.VARCHAR);
+            } else {
+                star.setString(1, guia.trim());
+            }
+
+            if (estado == null || estado.trim().isEmpty() || estado.equals("Todos")) {
+                star.setNull(2, java.sql.Types.VARCHAR);
+            } else {
+                star.setString(2, estado.trim());
+            }
+
+            try (ResultSet rs = star.executeQuery()) {
+                while (rs.next()) {
+                    modelo.addRow(new Object[]{
+                        rs.getString("Guia_Env"),
+                        rs.getString("Pasillo_Alm"),
+                        rs.getString("Fila_Alm"),
+                        rs.getString("Espacio_Alm"),
+                        rs.getString("FechaIn_Alm"),
+                        rs.getString("FechaOut_Alm")
+                    });
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al consultar almacén: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+    
+    public DefaultTableModel buscarEntregasRepartidor(int idUsuario, String guia) {
+        String[] columnas = {"Guía", "C.P.", "Dirección"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+
+        String sql = "{CALL pa_buscar_entregas_repartidor(?, ?)}";
+        boolean esBusqueda = (guia != null && !guia.trim().isEmpty());
+        int total = 0;
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setInt(1, idUsuario);
+            if (!esBusqueda) {
+                star.setNull(2, java.sql.Types.VARCHAR);
+            } else {
+                star.setString(2, guia.trim());
+            }
+
+            try (ResultSet rs = star.executeQuery()) {
+                while (rs.next()) {
+                    modelo.addRow(new Object[]{
+                        rs.getString("Guia_Env"),
+                        rs.getString("CP_Des"),
+                        rs.getString("Dirrecion_Des")
+                    });
+                    total++;
+                }
+            }
+
+            if (esBusqueda && total == 0) {
+                return null;
+            }
+
+            String etiqueta = esBusqueda ? "COINCIDENCIAS" : "TOTAL PENDIENTES";
+            modelo.insertRow(0, new Object[]{etiqueta, total + " paq.", "---"});
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al consultar entregas: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+    
+    public java.util.Map<String, String> obtenerDetalleEntrega(String guia) {
+        String sql = "{CALL pa_detalle_entrega_repartidor(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, guia);
+
+            try (ResultSet rs = star.executeQuery()) {
+                if (rs.next()) {
+                    java.util.Map<String, String> datos = new java.util.HashMap<>();
+                    datos.put("Guia_Env",           rs.getString("Guia_Env"));
+                    datos.put("Trato_Env",          rs.getString("Trato_Env"));
+                    datos.put("TipoPaq_Env",        rs.getString("TipoPaq_Env"));
+                    datos.put("Prioridad_Env",      rs.getString("Prioridad_Env"));
+                    datos.put("Estado_Env",         rs.getString("Estado_Env"));
+                    datos.put("ValRep_Env",         rs.getString("ValRep_Env"));
+                    datos.put("Intentos_Restantes", String.valueOf(rs.getInt("Intentos_Restantes")));
+                    datos.put("Nombre_Des",         rs.getString("Nombre_Des"));
+                    datos.put("Telf_Des",           rs.getString("Telf_Des"));
+                    datos.put("Direccion_Completa", rs.getString("Direccion_Completa"));
+                    datos.put("Pin_Env", rs.getString("Pin_Env"));
+                    return datos;
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al obtener detalle del envío: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return null;
+    }
     
 }

@@ -18,6 +18,11 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
     private double calcPeso, calcLargo, calcAncho, calcAlto, calcPesoVol;
     private double calcValZona, calcExceso, calcManejo, calcTotal;
     
+    private String guiaGenerada = null;
+    private String pinGenerado = null;
+    private boolean reciboGenerado = false;
+    private boolean facturaGenerada = false;
+    
     public C_Envio_Paquete(Contenedor contenedor) {
         initComponents();
         this.contenedor = contenedor;
@@ -36,6 +41,8 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         
         jButton2.setEnabled(false); // Recibo
         jButton3.setEnabled(false); // Factura
+        jButton3.setVisible(EnvioTemp.requiereFactura);
+        jButton5.setEnabled(false); // Finalizar
     }
 
     /**
@@ -84,6 +91,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jButton3 = new javax.swing.JButton();
         jLabel23 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
 
         jPanel2.setBackground(new java.awt.Color(246, 243, 234));
 
@@ -412,6 +420,12 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/regresa.png"))); // NOI18N
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
+        jButton5.setBackground(new java.awt.Color(77, 182, 172));
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 25)); // NOI18N
+        jButton5.setForeground(new java.awt.Color(38, 50, 56));
+        jButton5.setText("Finalizar");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -428,15 +442,21 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
                         .addComponent(jLabel9)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(137, 137, 137)
-                        .addComponent(jLabel10)
-                        .addGap(110, 110, 110))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                .addGap(137, 137, 137)
+                                .addComponent(jLabel10)
+                                .addGap(110, 110, 110))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(118, 118, 118)
+                        .addComponent(jButton5)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -449,7 +469,10 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
                     .addComponent(jButton4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(42, 42, 42)
+                        .addComponent(jButton5))
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(343, 343, 343))
             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -588,15 +611,106 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
 
         // Habilitar Recibo siempre, y Factura solo si marcó RFC en el paso anterior
         jButton2.setEnabled(true);
-        jButton3.setEnabled(EnvioTemp.requiereFactura);
+        jButton3.setEnabled(false);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        guardarEnvio("Recibo");
+        String tipoPaq   = jComboBox1.getSelectedItem().toString();
+        String prioridad = jComboBox2.getSelectedItem().toString();
+        String manejo    = jComboBox3.getSelectedItem().toString();
+
+        // 1. Generar PIN y ejecutar PA 4 (ÚNICO INSERT)
+        int numeroPin = 1000 + new java.util.Random().nextInt(9000);
+        pinGenerado = String.valueOf(numeroPin);
+        String pinHash = org.mindrot.jbcrypt.BCrypt.hashpw(pinGenerado, org.mindrot.jbcrypt.BCrypt.gensalt());
+
+        GestorInserts gestorIns = new GestorInserts();
+        guiaGenerada = gestorIns.registrarEnvioMostrador(
+                idPrecio, calcPeso, calcLargo, calcAncho, calcAlto,
+                calcPesoVol, calcValZona, calcExceso, calcManejo, calcTotal,
+                pinHash, tipoPaq, prioridad, manejo, Sesion.getUsuario()
+        );
+
+        if (guiaGenerada == null) {
+            return;
+        }
+
+        // 2. Bloquear edición, Calcular, Regresar y el propio botón Recibo
+        reciboGenerado = true;
+        jComboBox1.setEnabled(false);
+        jComboBox2.setEnabled(false);
+        jComboBox3.setEnabled(false);
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jTextField3.setEditable(false);
+        jTextField4.setEditable(false);
+        jButton1.setEnabled(false); // Calcular
+        jButton2.setEnabled(false); // Recibo (solo 1 vez)
+        jButton4.setEnabled(false); // Regresar
+
+        // 3. Enviar correo de Recibo (con PIN y RFC si existe)
+        final String correoRem = EnvioTemp.correoRem;
+        final String nomRem    = EnvioTemp.nomRem;
+        final String nomDes    = EnvioTemp.nomDes;
+        final String dirDes    = EnvioTemp.dirDes;
+        final String cpDes     = EnvioTemp.cpDes;
+        final String rfc       = EnvioTemp.requiereFactura ? EnvioTemp.rfcRem : null;
+        final String guia      = guiaGenerada;
+        final String pin       = pinGenerado;
+
+        new Thread(() -> GestorCorreo.enviarRecibo(
+                correoRem, guia, pin, nomRem, nomDes, dirDes, cpDes, rfc,
+                tipoPaq, prioridad, manejo, calcValZona, calcExceso, calcManejo, calcTotal
+        )).start();
+
+        // 4. Si solicitó factura, ahora sí habilitamos el botón Factura
+        if (EnvioTemp.requiereFactura) {
+            jButton3.setEnabled(true);
+        }
+
+        String resumen = "RECIBO GENERADO\n\n"
+                + "Número de Guía: " + guiaGenerada + "\n"
+                + "PIN de Entrega: " + pinGenerado + " (enviado a " + correoRem + ")\n"
+                + "Remitente: " + nomRem + "\n"
+                + "Destinatario: " + nomDes + "\n"
+                + (rfc != null ? "RFC Facturación: " + rfc + "\n" : "")
+                + String.format("Total Pagado: $ %.2f MXN", calcTotal);
+
+        javax.swing.JOptionPane.showMessageDialog(this, resumen,
+                "Envío Registrado", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+        verificarFinalizacion();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        guardarEnvio("Factura");
+        String tipoPaq   = jComboBox1.getSelectedItem().toString();
+        String prioridad = jComboBox2.getSelectedItem().toString();
+        String manejo    = jComboBox3.getSelectedItem().toString();
+
+        facturaGenerada = true;
+        jButton3.setEnabled(false); // Solo se puede accionar 1 vez
+
+        final String uuid      = java.util.UUID.randomUUID().toString().toUpperCase();
+        final String correoRem = EnvioTemp.correoRem;
+        final String nomRem    = EnvioTemp.nomRem;
+        final String rfcRem    = EnvioTemp.rfcRem;
+        final String cpRem     = EnvioTemp.cpRem;
+        final String guia      = guiaGenerada;
+
+        new Thread(() -> GestorCorreo.enviarFacturaCFDI(
+                correoRem, uuid, guia, nomRem, rfcRem, cpRem,
+                tipoPaq, prioridad, manejo, calcTotal
+        )).start();
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "FACTURA CFDI 4.0 GENERADA\n\n"
+                + "Folio Fiscal (UUID): " + uuid + "\n"
+                + "Guía: " + guiaGenerada + "\n"
+                + "RFC Receptor: " + rfcRem + "\n"
+                + "Enviada al correo: " + correoRem,
+                "Factura Enviada", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+        verificarFinalizacion();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -610,46 +724,30 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        EnvioTemp.limpiar();
+        contenedor.mostrarPanel(new Inicio(contenedor));
+    }//GEN-LAST:event_jButton5ActionPerformed
 
-    private void guardarEnvio(String tipoComprobante) {
-        String tipoPaq   = jComboBox1.getSelectedItem().toString();
-        String prioridad = jComboBox2.getSelectedItem().toString();
-        String manejo    = jComboBox3.getSelectedItem().toString();
+    private void verificarFinalizacion() {
+        boolean listo = EnvioTemp.requiereFactura
+                ? (reciboGenerado && facturaGenerada)
+                : reciboGenerado;
 
-        // Generar PIN aleatorio de 4 dígitos y encriptarlo con BCrypt para la BD
-        int numeroPin = 1000 + new java.util.Random().nextInt(9000);
-        String pinPlano = String.valueOf(numeroPin);
-        String pinHash  = org.mindrot.jbcrypt.BCrypt.hashpw(pinPlano, org.mindrot.jbcrypt.BCrypt.gensalt());
-
-        GestorInserts gestorIns = new GestorInserts();
-        String guiaGenerada = gestorIns.registrarEnvioMostrador(
-                idPrecio, calcPeso, calcLargo, calcAncho, calcAlto,
-                calcPesoVol, calcValZona, calcExceso, calcManejo, calcTotal,
-                pinHash, tipoPaq, prioridad, manejo, Sesion.getUsuario()
-        );
-
-        if (guiaGenerada != null) {
-            String resumen = tipoComprobante.toUpperCase() + " GENERADO\n\n"
-                    + "Número de Guía: " + guiaGenerada + "\n"
-                    + "PIN de Entrega: " + pinPlano + " (compartir solo con el cliente)\n"
-                    + "Remitente: " + EnvioTemp.nomRem + "\n"
-                    + "Destinatario: " + EnvioTemp.nomDes + "\n"
-                    + (EnvioTemp.requiereFactura ? "RFC Facturación: " + EnvioTemp.rfcRem + "\n" : "")
-                    + String.format("Total Pagado: $ %.2f MXN", calcTotal);
-
-            javax.swing.JOptionPane.showMessageDialog(this, resumen,
-                    "Envío Registrado Exitosamente", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-
-            EnvioTemp.limpiar();
-            contenedor.mostrarPanel(new Inicio(contenedor));
+        if (listo) {
+            jButton5.setVisible(true);
+            EnvioTemp.enProceso = false;
         }
     }
+    
+
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JComboBox<String> jComboBox3;

@@ -8,13 +8,24 @@ package packflow;
  *
  * @author Danny
  */
+import javax.swing.JOptionPane;
+
 public class Sign_Repartidor extends javax.swing.JPanel {
 
     /**
      * Creates new form Sign_Repartidort
      */
-    public Sign_Repartidor() {
+    private Contenedor contenedor;
+    private String nombreRep, correoRep, passPlanaRep;
+    
+    public Sign_Repartidor(Contenedor contenedor, String nombre, String correo, String passPlana) {
         initComponents();
+        MuestraText.poner(jTextField1, "ABCD00121");
+        MuestraText.poner(jTextField2, "5578140065");
+        this.contenedor   = contenedor;
+        this.nombreRep    = nombre;
+        this.correoRep    = correo;
+        this.passPlanaRep = passPlana;
     }
 
     /**
@@ -66,7 +77,7 @@ public class Sign_Repartidor extends javax.swing.JPanel {
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
-        jButton1.setText("Resgistrar");
+        jButton1.setText("Registrar");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
@@ -134,7 +145,32 @@ public class Sign_Repartidor extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        String licencia = jTextField1.getText().trim();
+        String telefono = jTextField2.getText().trim();
+        String sangre   = jComboBox1.getSelectedItem().toString();
+
+        if (licencia.isEmpty() || !telefono.matches("\\d{10}")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Ingresa una licencia válida y un teléfono de exactamente 10 dígitos.",
+                    "Datos inválidos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String passHash = org.mindrot.jbcrypt.BCrypt.hashpw(passPlanaRep, org.mindrot.jbcrypt.BCrypt.gensalt(12));
+        GestorInserts gestorIns = new GestorInserts();
+        int idGenerado = gestorIns.registrarUsuario(
+                nombreRep, correoRep, passHash, "Repartidor", licencia, sangre, telefono);
+
+        if (idGenerado != -1) {
+            GestorCorreo.enviarCredenciales(correoRep, nombreRep, "Repartidor", idGenerado, passPlanaRep);
+
+            JOptionPane.showMessageDialog(this,
+                    "Repartidor registrado exitosamente.\nID de Empleado: " + idGenerado
+                    + "\nSe enviaron las credenciales al correo: " + correoRep,
+                    "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+
+            contenedor.mostrarPanel(new Reportes_Adm());
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
 

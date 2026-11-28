@@ -126,6 +126,49 @@ public class GestorInserts {
         return null;
     }
     
+    public boolean asignarEspacioBodega(String guia, int idUsuario, String pasillo, String fila, String espacio) {
+        String sql = "{CALL pa_insertPaquete_Bodega(?, ?, ?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, guia);
+            star.setInt(2, idUsuario);
+            star.setString(3, pasillo);
+            star.setString(4, fila);
+            star.setString(5, espacio);
+
+            star.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al asignar espacio: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+    }
     
+    public int registrarUsuario(String nombre, String correo, String passwordHash,
+                                String rol, String licencia, String sangre, String telefono) {
+        String sql = "{CALL pa_insertUsuario(?, ?, ?, ?, ?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, nombre);
+            star.setString(2, correo);
+            star.setString(3, passwordHash);
+            star.setString(4, rol);
+
+            if (licencia == null) star.setNull(5, java.sql.Types.VARCHAR); else star.setString(5, licencia);
+            if (sangre == null)   star.setNull(6, java.sql.Types.VARCHAR); else star.setString(6, sangre);
+            if (telefono == null) star.setNull(7, java.sql.Types.VARCHAR); else star.setString(7, telefono);
+
+            try (ResultSet rs = star.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("ID_Usuario");
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al registrar usuario: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return -1;
+    }
     
 }

@@ -160,7 +160,7 @@ public class Contenedor extends javax.swing.JFrame {
         switch (rol){
             case "Mostrador" -> mostrarPanel(new C_Envio(this));
             case "Coordinador" -> mostrarPanel(new Paquete_Ruta());
-            case "Repartidor" -> mostrarPanel(new Entregas());
+            case "Repartidor" -> mostrarPanel(new Entregas(this));
             case "Administrador" -> mostrarPanel(new Reportes_Adm());
         }
     }//GEN-LAST:event_jButton4ActionPerformed
@@ -179,9 +179,9 @@ public class Contenedor extends javax.swing.JFrame {
         
         switch (rol) {
             case "Mostrador" -> mostrarPanel(new Cotizacion());
-            case "Coordinador" -> mostrarPanel(new Entregas());
+            case "Coordinador" -> mostrarPanel(new Rutas());
             case "Repartidor" -> mostrarPanel(new Incidencias_gener());
-            case "Administrador" -> mostrarPanel(new Sign_Up());
+            case "Administrador" -> mostrarPanel(new Sign_Up(this));
         }
     }//GEN-LAST:event_jButton3ActionPerformed
 

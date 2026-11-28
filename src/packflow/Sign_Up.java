@@ -8,13 +8,22 @@ package packflow;
  *
  * @author lenovo
  */
+import javax.swing.JOptionPane;
+
 public class Sign_Up extends javax.swing.JPanel {
 
     /**
      * Creates new form Registrar
      */
-    public Sign_Up() {
+    private boolean passVisible = false;
+    private char caracterOriginal;
+    private Contenedor contenedor;
+    
+    public Sign_Up(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
+        MuestraText.poner(jTextField1, "Paterno Materno Nombres");
+        MuestraText.poner(jTextField2, "ejemplo@packflow.com");      
     }
 
     /**
@@ -27,6 +36,7 @@ public class Sign_Up extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jButton3 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -43,6 +53,10 @@ public class Sign_Up extends javax.swing.JPanel {
         jLabel9 = new javax.swing.JLabel();
 
         jPanel1.setBackground(new java.awt.Color(246, 243, 234));
+
+        jButton3.setBackground(new java.awt.Color(243, 246, 234));
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/sign_up.png"))); // NOI18N
@@ -70,7 +84,7 @@ public class Sign_Up extends javax.swing.JPanel {
         jLabel6.setText("Confirmar contraseña");
 
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(35, 50, 56));
         jTextField1.setText("jTextField1");
 
@@ -82,7 +96,7 @@ public class Sign_Up extends javax.swing.JPanel {
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(35, 50, 56));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mostrador", "Bodega", "Coordinador", "Administrador", "Repartidor" }));
 
         jPasswordField1.setBackground(new java.awt.Color(246, 243, 234));
         jPasswordField1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
@@ -99,6 +113,7 @@ public class Sign_Up extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jButton1.setForeground(new java.awt.Color(40, 50, 56));
         jButton1.setText("Registrar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/esquinas_pag.png"))); // NOI18N
         jLabel7.setToolTipText("");
@@ -112,15 +127,8 @@ public class Sign_Up extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel7)
-                        .addGap(375, 375, 375)
-                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(25, 25, 25)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(180, 180, 180)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(146, 146, 146)
@@ -132,14 +140,23 @@ public class Sign_Up extends javax.swing.JPanel {
                                     .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jButton3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(55, 55, 55)))))))
+                                        .addGap(55, 55, 55))))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -148,8 +165,10 @@ public class Sign_Up extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel9)
                     .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)))
+                .addGap(20, 20, 20)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
                     .addComponent(jLabel4))
@@ -161,16 +180,17 @@ public class Sign_Up extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jLabel5))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(30, 30, 30)
                 .addComponent(jLabel6)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(jButton1)
+                    .addComponent(jButton3))
                 .addGap(18, 18, 18))
         );
 
@@ -192,9 +212,70 @@ public class Sign_Up extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField3ActionPerformed
 
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (passVisible){
+            jPasswordField1.setEchoChar(caracterOriginal);
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojo.png")));
+            passVisible = false;
+        } else {
+            jPasswordField1.setEchoChar((char)0);
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png")));
+            passVisible = true;
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String nombre    = jTextField1.getText().trim();
+        String correo    = jTextField2.getText().trim();
+        String pass1     = jTextField3.getText().trim();
+        String pass2     = new String(jPasswordField1.getPassword()).trim();
+        String rol       = jComboBox1.getSelectedItem().toString();
+
+        if (nombre.isEmpty() || correo.isEmpty() || pass1.isEmpty() || pass2.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Completa todos los campos obligatorios.",
+                    "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!pass1.equals(pass2)) {
+            JOptionPane.showMessageDialog(this,
+                    "Las contraseñas no coinciden. Verifica antes de continuar.",
+                    "Error de contraseña", JOptionPane.ERROR_MESSAGE);
+            jPasswordField1.setText("");
+            return;
+        }
+
+        if (rol.equals("Repartidor")) {
+            contenedor.mostrarPanel(new Sign_Repartidor(contenedor, nombre, correo, pass1));
+            return;
+        }
+
+        String passHash = org.mindrot.jbcrypt.BCrypt.hashpw(pass1, org.mindrot.jbcrypt.BCrypt.gensalt(12));
+        GestorInserts gestorIns = new GestorInserts();
+        int idGenerado = gestorIns.registrarUsuario(nombre, correo, passHash, rol, null, null, null);
+
+        if (idGenerado != -1) {
+            GestorCorreo gestorCorreo = new GestorCorreo();
+            GestorCorreo.enviarCredenciales(correo, nombre, rol, idGenerado, pass1);
+
+            JOptionPane.showMessageDialog(this,
+            "Usuario registrado exitosamente.\nID de Empleado: " + idGenerado
+            + "\nSe enviaron las credenciales al correo: " + correo,
+            "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jPasswordField1.setText("");
+            jComboBox1.setSelectedIndex(0);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton3;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

@@ -69,8 +69,8 @@ public class Ser_Coordi extends javax.swing.JPanel {
         jButton7.setBackground(new java.awt.Color(77, 182, 172));
         jButton7.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton7.setForeground(new java.awt.Color(38, 50, 56));
-        jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/finally.png"))); // NOI18N
-        jButton7.setText("  Entregas");
+        jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/historial.png"))); // NOI18N
+        jButton7.setText("  Estado ");
         jButton7.addActionListener(this::jButton7ActionPerformed);
 
         jButton12.setBackground(new java.awt.Color(77, 182, 172));

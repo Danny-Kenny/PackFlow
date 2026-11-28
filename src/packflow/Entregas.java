@@ -8,13 +8,23 @@ package packflow;
  *
  * @author Danny
  */
+import javax.swing.JOptionPane;
+
 public class Entregas extends javax.swing.JPanel {
 
     /**
      * Creates new form Entregas
      */
-    public Entregas() {
+    private String estadoActualEnvio = "";
+    private Contenedor contenedor;
+    private String pinHashActual = "";
+    private int intentosRestantes = 0;
+    
+    public Entregas(Contenedor contenedor) {
         initComponents();
+        this.contenedor = contenedor;
+        MuestraText.poner(jTextField3, "PF-20240015481");
+        cargarTabla(null);
     }
 
     /**
@@ -83,6 +93,7 @@ public class Entregas extends javax.swing.JPanel {
 
         jButton1.setBackground(new java.awt.Color(246, 243, 234));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/busqueda.png"))); // NOI18N
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jScrollPane1.setBackground(new java.awt.Color(246, 243, 234));
         jScrollPane1.setBorder(null);
@@ -101,6 +112,11 @@ public class Entregas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jTabbedPane1.setBackground(new java.awt.Color(77, 182, 172));
@@ -123,25 +139,26 @@ public class Entregas extends javax.swing.JPanel {
         jLabel13.setForeground(new java.awt.Color(38, 50, 56));
         jLabel13.setText("Estado de Recepción:");
 
+        jTextField6.setEditable(false);
         jTextField6.setBackground(new java.awt.Color(246, 243, 234));
         jTextField6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField6.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField6.setText("jTextField6");
 
+        jTextField7.setEditable(false);
         jTextField7.setBackground(new java.awt.Color(246, 243, 234));
         jTextField7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField7.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField7.setText("jTextField7");
 
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Validado en Carga", "Rechazado Bodega" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Validando Carga", "Rechazado Bodega" }));
 
         jButton3.setBackground(new java.awt.Color(77, 182, 172));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(38, 50, 56));
         jButton3.setText("Actualizar Envío");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/check_carga.png"))); // NOI18N
 
@@ -150,10 +167,10 @@ public class Entregas extends javax.swing.JPanel {
         jLabel16.setForeground(new java.awt.Color(38, 50, 56));
         jLabel16.setText("Tipo de Envio");
 
+        jTextField8.setEditable(false);
         jTextField8.setBackground(new java.awt.Color(246, 243, 234));
         jTextField8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField8.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField8.setText("jTextField8");
         jTextField8.addActionListener(this::jTextField8ActionPerformed);
 
         jLabel17.setBackground(new java.awt.Color(246, 243, 234));
@@ -164,6 +181,7 @@ public class Entregas extends javax.swing.JPanel {
         jScrollPane2.setBackground(new java.awt.Color(246, 243, 234));
         jScrollPane2.setForeground(new java.awt.Color(38, 50, 56));
 
+        jTextArea1.setEditable(false);
         jTextArea1.setBackground(new java.awt.Color(246, 243, 234));
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -261,31 +279,29 @@ public class Entregas extends javax.swing.JPanel {
         jLabel6.setBackground(new java.awt.Color(246, 243, 234));
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel6.setText("jLabel6");
+        jLabel6.setText("---");
 
         jTextField1.setEditable(false);
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setEditable(false);
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jTextField4.setEditable(false);
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField4.setText("jTextField4");
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(38, 50, 56));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/reagendar.png"))); // NOI18N
         jButton2.setText("Reagendar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/entrega_list.png"))); // NOI18N
 
@@ -298,7 +314,7 @@ public class Entregas extends javax.swing.JPanel {
         jTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField5.setForeground(new java.awt.Color(38, 50, 56));
         jTextField5.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
-        jTextField5.setText("jTextField5");
+        jTextField5.setText("---");
 
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/divisor_horizon.png"))); // NOI18N
@@ -306,10 +322,13 @@ public class Entregas extends javax.swing.JPanel {
         jButton5.setBackground(new java.awt.Color(77, 182, 172));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton5.setForeground(new java.awt.Color(38, 50, 56));
-        jButton5.setText("Entrgar y Validar");
+        jButton5.setText("Entregar y Validar");
+        jButton5.setActionCommand("Entregar y Validar");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
 
         jButton4.setBackground(new java.awt.Color(246, 243, 234));
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/incidencia_alerta.png"))); // NOI18N
+        jButton4.addActionListener(this::jButton4ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -394,17 +413,18 @@ public class Entregas extends javax.swing.JPanel {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 439, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(109, 109, 109)
-                        .addComponent(jLabel1))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton1)))
+                        .addContainerGap()
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addComponent(jTextField3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton1))
+                            .addComponent(jLabel1))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTabbedPane1))
         );
@@ -440,7 +460,224 @@ public class Entregas extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField8ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String guia = jTextField3.getText().trim();
 
+        if (guia.isEmpty()) {
+            cargarTabla(null);
+        } else {
+            cargarTabla(guia);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila <= 0) {
+            return;
+        }
+
+        String guia = jTable1.getValueAt(fila, 0).toString();
+
+        GestorSelects gestorSel = new GestorSelects();
+        java.util.Map<String, String> datos = gestorSel.obtenerDetalleEntrega(guia);
+
+        if (datos == null) {
+            return;
+        }
+        
+        estadoActualEnvio = datos.get("Estado_Env");
+        pinHashActual = datos.get("Pin_Env");
+        intentosRestantes = Integer.parseInt(datos.get("Intentos_Restantes"));
+        jLabel6.setText(String.valueOf(intentosRestantes));
+
+        // --- Llenar Pestaña 1: Validar carga ---
+        jTextField6.setText(datos.get("Guia_Env"));
+        jTextField7.setText(datos.get("Trato_Env"));
+        jTextField8.setText(datos.get("TipoPaq_Env") + " - " + datos.get("Prioridad_Env"));
+        jTextArea1.setText(datos.get("Direccion_Completa"));
+
+        // --- Llenar Pestaña 2: Liquidación ---
+        jTextField1.setText(datos.get("Guia_Env"));
+        jTextField2.setText(datos.get("Nombre_Des"));
+        jTextField4.setText(datos.get("Telf_Des"));
+        jLabel6.setText(datos.get("Intentos_Restantes"));
+        
+        boolean puedeIntentar = (intentosRestantes > 0);
+        jButton5.setEnabled(puedeIntentar);
+        jTextField5.setEditable(puedeIntentar);
+        jTextField5.setText("");
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        String guia       = jTextField6.getText().trim();
+        String validacion = jComboBox1.getSelectedItem().toString();
+
+        if (guia.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Selecciona primero un paquete de la tabla.",
+                    "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        GestorUpadates gestorUpd = new GestorUpadates();
+        if (gestorUpd.validarCargaRepartidor(guia, validacion, Sesion.getUsuario())) {
+
+            if (validacion.equals("Rechazado Bodega")) {
+                JOptionPane.showMessageDialog(this,
+                        "Paquete " + guia + " marcado como Rechazado en Bodega.\n"
+                        + "A continuación registra el motivo en el módulo de Incidencias.",
+                        "Abrir Incidencia", JOptionPane.WARNING_MESSAGE);
+
+                limpiarCamposDetalle();
+                cargarTabla(null);
+
+                contenedor.mostrarPanel(new Incidencias_gener(guia));
+
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Carga validada correctamente. El paquete " + guia + " ya está En Ruta.",
+                        "Validación Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+                limpiarCamposDetalle();
+                cargarTabla(null);
+            }
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        String guia = jTextField1.getText().trim();
+        String pinIngresado = jTextField5.getText().trim();
+
+        if (guia.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Selecciona primero un paquete de la tabla.",
+                    "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (intentosRestantes <= 0) {
+            jButton5.setEnabled(false);
+            jTextField5.setEditable(false);
+            JOptionPane.showMessageDialog(this,
+                    "Este envío ya agotó sus 3 intentos de PIN.",
+                    "Bloqueado", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (pinIngresado.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Ingresa el PIN de seguridad proporcionado por el cliente.",
+                    "PIN requerido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Validar PIN contra el hash BCrypt
+        boolean pinCorrecto = org.mindrot.jbcrypt.BCrypt.checkpw(pinIngresado, pinHashActual);
+        GestorUpadates gestorUpd = new GestorUpadates();
+
+        if (gestorUpd.procesarEntrega(guia, pinCorrecto, Sesion.getUsuario())) {
+            if (pinCorrecto) {
+                JOptionPane.showMessageDialog(this,
+                        "¡Paquete " + guia + " entregado exitosamente!\n"
+                        + "El proceso de envío ha finalizado.",
+                        "Entrega Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+                limpiarCamposDetalle();
+                cargarTabla(null);
+            } else {
+                intentosRestantes--;
+                jLabel6.setText(String.valueOf(intentosRestantes));
+                jTextField5.setText("");
+
+                if (intentosRestantes <= 0) {
+                    jButton5.setEnabled(false);
+                    jTextField5.setEditable(false);
+                    JOptionPane.showMessageDialog(this,
+                            "PIN incorrecto. Se agotaron los 3 intentos.\n"
+                            + "El envío " + guia + " pasó automáticamente a estado 'Incidencia' y se generó un ticket.",
+                            "Envío Bloqueado", JOptionPane.ERROR_MESSAGE);
+
+                    limpiarCamposDetalle();
+                    cargarTabla(null);
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "PIN incorrecto. Te quedan " + intentosRestantes + " intento(s).",
+                            "PIN Inválido", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        }
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        String guia = jTextField1.getText().trim();
+
+        if (guia.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Selecciona primero un paquete de la tabla.",
+                    "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "¿Deseas reagendar el envío " + guia + "?\nSe marcará como 'Fallido' para reingreso a bodega.",
+                "Confirmar Reagendado", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+            GestorUpadates gestorUpd = new GestorUpadates();
+            if (gestorUpd.reagendarEntrega(guia, Sesion.getUsuario())) {
+                JOptionPane.showMessageDialog(this,
+                        "Envío " + guia + " marcado como 'Fallido' para reagendar.",
+                        "Entrega Reagendada", JOptionPane.INFORMATION_MESSAGE);
+
+                limpiarCamposDetalle();
+                cargarTabla(null);
+            }
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        String guia = jTextField1.getText().trim();
+
+        if (guia.isEmpty()) {
+            contenedor.mostrarPanel(new Incidencias_gener());
+        } else {
+            contenedor.mostrarPanel(new Incidencias_gener(guia));
+        }
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void cargarTabla(String guia) {
+        GestorSelects gestorSel = new GestorSelects();
+        javax.swing.table.DefaultTableModel modelo =
+                gestorSel.buscarEntregasRepartidor(Sesion.getUsuario(), guia);
+
+        if (modelo == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No tienes asignado ningún envío para entrega con la guía: " + guia,
+                    "Envío no encontrado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        jTable1.setModel(modelo);
+    }
+    
+    private void limpiarCamposDetalle() {
+        estadoActualEnvio = "";
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextField4.setText("");
+        jTextField5.setText("");
+        jTextField6.setText("");
+        jTextField7.setText("");
+        jTextField8.setText("");
+        jTextArea1.setText("");
+        jLabel6.setText("---");
+        jComboBox1.setSelectedIndex(0);
+        pinHashActual = ""; 
+        intentosRestantes = 0; 
+        jButton5.setEnabled(true); 
+        jTextField5.setEditable(true);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

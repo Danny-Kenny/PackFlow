@@ -8,6 +8,8 @@ package packflow;
  *
  * @author lenovo
  */
+import javax.swing.JOptionPane;
+
 public class Bodega extends javax.swing.JPanel {
 
     /**
@@ -15,6 +17,11 @@ public class Bodega extends javax.swing.JPanel {
      */
     public Bodega() {
         initComponents();
+        
+        MuestraText.poner(jTextField1, "PF-202600001");
+        MuestraText.poner(jTextField2, "PF-202400431");
+        jTextField3.setText("");        
+        cargarTabla(null, null);
     }
 
     /**
@@ -38,11 +45,12 @@ public class Bodega extends javax.swing.JPanel {
         jComboBox3 = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
+        jPanel5 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jTextField2 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jComboBox4 = new javax.swing.JComboBox<>();
         jButton2 = new javax.swing.JButton();
+        jComboBox4 = new javax.swing.JComboBox<>();
+        jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -66,7 +74,6 @@ public class Bodega extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(38, 50, 56));
@@ -79,27 +86,28 @@ public class Bodega extends javax.swing.JPanel {
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "A", "B", "C", "D", "E" }));
 
         jComboBox2.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox2.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }));
         jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel4.setText("Nivel/Pasillo");
+        jLabel4.setText("Nivel");
 
         jComboBox3.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox3.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Nivel 1", "Nivel 2", "Nivel 3", "Nivel 4" }));
 
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Asignar espacio");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -149,62 +157,80 @@ public class Bodega extends javax.swing.JPanel {
 
         jPanel3.setBackground(new java.awt.Color(246, 243, 234));
 
+        jPanel5.setBackground(new java.awt.Color(0, 105, 92));
+
         jLabel5.setBackground(new java.awt.Color(246, 243, 234));
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(38, 50, 56));
+        jLabel5.setForeground(new java.awt.Color(246, 243, 234));
         jLabel5.setText("Buscar No. Guía:");
 
-        jTextField2.setBackground(new java.awt.Color(246, 243, 234));
+        jTextField2.setBackground(new java.awt.Color(0, 105, 92));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
-
-        jLabel6.setBackground(new java.awt.Color(246, 243, 234));
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel6.setText("Estado:");
-        jLabel6.setToolTipText("");
-
-        jComboBox4.setBackground(new java.awt.Color(246, 243, 234));
-        jComboBox4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jComboBox4.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jTextField2.setForeground(new java.awt.Color(246, 243, 234));
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(38, 50, 56));
+        jButton2.setForeground(new java.awt.Color(246, 243, 234));
         jButton2.setText("Localizar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jComboBox4.setBackground(new java.awt.Color(0, 105, 92));
+        jComboBox4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jComboBox4.setForeground(new java.awt.Color(246, 243, 234));
+        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Todos", "En Almacen", "En Ruta", "Incidencia", "Devuelto" }));
+
+        jLabel6.setBackground(new java.awt.Color(246, 243, 234));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(246, 243, 234));
+        jLabel6.setText("Estado:");
+        jLabel6.setToolTipText("");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(238, 238, 238)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
+                .addComponent(jLabel6)
+                .addGap(30, 30, 30)
+                .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton2)
+                .addContainerGap(160, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5)
+                    .addComponent(jButton2))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6)
-                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2))
-                .addGap(0, 9, Short.MAX_VALUE))
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 6, Short.MAX_VALUE))
         );
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 3, 22)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(38, 50, 56));
         jLabel7.setText("Almacenamiento Nuevo");
 
@@ -224,6 +250,11 @@ public class Bodega extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(jTable1);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -248,27 +279,28 @@ public class Bodega extends javax.swing.JPanel {
         jLabel8.setForeground(new java.awt.Color(38, 50, 56));
         jLabel8.setText("No. Guía");
 
+        jTextField3.setEditable(false);
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
 
         jLabel9.setBackground(new java.awt.Color(246, 243, 234));
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel9.setText("Estado New");
+        jLabel9.setText("Estado Nuevo");
 
         jComboBox5.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox5.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Almacen", "Despacho", "Incidencia", "Devuelto" }));
 
         jButton3.setBackground(new java.awt.Color(77, 182, 172));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(38, 50, 56));
         jButton3.setText("Actualizar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 3, 22)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(38, 50, 56));
         jLabel10.setText("Actualizar Estado");
 
@@ -281,35 +313,35 @@ public class Bodega extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
+                        .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addComponent(jLabel7)))
-                        .addGap(18, 18, 18)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel7)
+                                .addGap(10, 10, 10)))
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel9)
-                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jTextField3)
-                    .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(13, 13, 13)
-                        .addComponent(jButton3)))
+                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel8)
+                                .addComponent(jLabel9)
+                                .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jTextField3)
+                                .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButton3)
+                                .addGap(28, 28, 28))))
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -330,7 +362,7 @@ public class Bodega extends javax.swing.JPanel {
                                 .addComponent(jLabel9)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(26, 26, 26)
+                                .addGap(35, 35, 35)
                                 .addComponent(jButton3)))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
@@ -352,6 +384,116 @@ public class Bodega extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox2ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String guia    = jTextField1.getText().trim();
+        String pasillo = jComboBox1.getSelectedItem().toString();
+        String fila    = jComboBox2.getSelectedItem().toString();
+        String espacio = jComboBox3.getSelectedItem().toString();
+        
+        if (guia.isEmpty() || guia.equals("PF-202600001")) {
+            JOptionPane.showMessageDialog(this,
+                    "Ingresa el número de guía a almacenar.",
+                    "Campo requerido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        GestorSelects gestorSel = new GestorSelects();
+        java.util.Map<String, String> envio = gestorSel.buscarEnvioPorGuia(guia);
+
+        if (envio == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró ningún envío con la guía: " + guia,
+                    "Guía no encontrada", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String estadoActual = envio.get("Estado_Env");
+        
+        switch (estadoActual) {
+            case "Recibido" -> {
+                GestorInserts gestorIns = new GestorInserts();
+                if (gestorIns.asignarEspacioBodega(guia, Sesion.getUsuario(), pasillo, fila, espacio)) {
+                    JOptionPane.showMessageDialog(this,
+                            "Paquete " + guia + " almacenado correctamente en:\n"
+                            + "Pasillo " + pasillo + " | Fila " + fila + " | " + espacio
+                            + "\nEstado actualizado a: Almacen",
+                            "Almacenado Correctamente", JOptionPane.INFORMATION_MESSAGE);
+                    jTextField1.setText("");
+                }
+            }
+
+            case "Fallido", "Devuelto" -> {
+                JOptionPane.showMessageDialog(this,
+                        "No se puede asignar un espacio nuevo porque el paquete está en estado '" + estadoActual + "'.\n"
+                        + "Al ser un reingreso, conserva su ubicación original; consúltala en el buscador y solo actualiza su estado.",
+                        "Reingreso de Paquete", JOptionPane.WARNING_MESSAGE);
+            }
+
+            default -> {
+                JOptionPane.showMessageDialog(this,
+                        "No se puede realizar el almacenaje ya que este paquete se encuentra en estado: " + estadoActual,
+                        "Operación no permitida", JOptionPane.WARNING_MESSAGE);
+            }
+        }
+        jTextField1.setText("");
+        jComboBox1.setSelectedItem(0);
+        jComboBox2.setSelectedItem(0);
+        jComboBox3.setSelectedItem(0);
+        cargarTabla(null, null);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        String guia   = jTextField2.getText().trim();
+        String estado = jComboBox4.getSelectedItem().toString();
+
+        if (guia.isEmpty() || guia.equals("PF-202400431")) {
+            guia = null;
+        }
+
+        if (estado.equals("Todos")) {
+            estado = null;
+        }
+
+        cargarTabla(guia, estado);
+        jTextField2.setText("");
+        jComboBox4.setSelectedItem(0);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        String guia        = jTextField3.getText().trim();
+        String nuevoEstado = jComboBox5.getSelectedItem().toString();
+        
+        if (guia.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Selecciona un envío de la tabla para actualizar su estado.",
+                    "Selección requerida", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        GestorUpadates gestorIns = new GestorUpadates();
+        if (gestorIns.actualizarEstadoBodega(guia, nuevoEstado)) {
+            JOptionPane.showMessageDialog(this,
+                    "Estado de la guía " + guia + " actualizado correctamente a: " + nuevoEstado,
+                    "Estado Actualizado", JOptionPane.INFORMATION_MESSAGE);
+
+            jTextField3.setText("");
+            jComboBox5.setSelectedItem(0);
+            cargarTabla(null, null); 
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1){
+            String guiaSeleccionada = jTable1.getValueAt(fila, 0).toString();
+            jTextField3.setText(guiaSeleccionada);
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void cargarTabla(String guia, String estado) {
+        GestorSelects gestorSel = new GestorSelects();
+        jTable1.setModel(gestorSel.buscarAlmacen(guia, estado));
+    }    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
@@ -377,7 +519,7 @@ public class Bodega extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
