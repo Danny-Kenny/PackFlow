@@ -8,6 +8,8 @@ package packflow;
  *
  * @author lenovo
  */
+import javax.swing.JOptionPane;
+
 public class Vehiculos extends javax.swing.JPanel {
 
     /**
@@ -15,6 +17,7 @@ public class Vehiculos extends javax.swing.JPanel {
      */
     public Vehiculos() {
         initComponents();
+        limpiarCampos();
     }
 
     /**
@@ -67,6 +70,7 @@ public class Vehiculos extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/agregar.png"))); // NOI18N
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jLabel1.setBackground(new java.awt.Color(246, 243, 234));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -76,7 +80,6 @@ public class Vehiculos extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jLabel2.setBackground(new java.awt.Color(246, 243, 234));
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -86,12 +89,10 @@ public class Vehiculos extends javax.swing.JPanel {
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
 
         jLabel3.setBackground(new java.awt.Color(246, 243, 234));
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -106,7 +107,6 @@ public class Vehiculos extends javax.swing.JPanel {
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField4.setText("jTextField4");
 
         jLabel5.setBackground(new java.awt.Color(246, 243, 234));
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -116,7 +116,6 @@ public class Vehiculos extends javax.swing.JPanel {
         jTextField5.setBackground(new java.awt.Color(246, 243, 234));
         jTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField5.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField5.setText("jTextField5");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -196,6 +195,62 @@ public class Vehiculos extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String placa     = jTextField1.getText().trim().toUpperCase();
+        String modelo    = jTextField2.getText().trim();
+        String strCap    = jTextField3.getText().trim();
+        String anio      = jTextField4.getText().trim();
+        String seguro    = jTextField5.getText().trim();
+
+        if (placa.isEmpty() || modelo.isEmpty() || strCap.isEmpty()
+                || anio.isEmpty() || seguro.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Completa todos los campos para registrar el vehículo.", "Campos requeridos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (placa.length() > 10) {
+            JOptionPane.showMessageDialog(this, "Las placas no pueden exceder los 10 caracteres.", "Placas inválidas", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!anio.matches("\\d{4}")) {
+            JOptionPane.showMessageDialog(this, "Ingresa un año válido de 4 dígitos (ej. 2024).", "Año inválido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        double capacidad;
+        try {
+            capacidad = Double.parseDouble(strCap);
+            if (capacidad <= 0) {
+                JOptionPane.showMessageDialog(this, "La capacidad debe ser mayor a 0.", "Capacidad inválida", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa un valor numérico válido en Capacidad.", "Formato incorrecto", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String modeloCompleto = modelo + " " + anio;
+        if (modeloCompleto.length() > 50) {
+            JOptionPane.showMessageDialog(this, "El nombre del modelo es demasiado largo (máximo 45 caracteres).", "Texto demasiado largo", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        GestorInserts gestorIns = new GestorInserts();
+        if (gestorIns.registrarVehiculo(placa, modeloCompleto, seguro, capacidad)) {
+            JOptionPane.showMessageDialog(this, "Vehículo " + placa + " registrado correctamente con estado 'Libre'.", "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+            limpiarCampos();
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void limpiarCampos() {
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextField3.setText("");
+        jTextField4.setText("");
+        jTextField5.setText("");
+        jTextField1.requestFocus();
+    }    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

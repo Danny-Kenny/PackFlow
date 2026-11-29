@@ -8,13 +8,36 @@ package packflow;
  *
  * @author Danny
  */
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+
 public class Reportes_Adm extends javax.swing.JPanel {
 
     /**
      * Creates new form Reportes_Adm
      */
+    private List<Object[]> repIngresos = new ArrayList<>();
+    private List<Object[]> repOperacion = new ArrayList<>();
+    private List<Object[]> repRutas = new ArrayList<>();
+    private List<Object[]> repIncidencias = new ArrayList<>();
+
+    private final boolean[] expandido = {false, false, false, false};
+    private final List<Integer> mapaBloques = new ArrayList<>();
+    private boolean hayConsulta = false;
+    
     public Reportes_Adm() {
         initComponents();
+        
+        jTable1.setRowHeight(30);
+        limpiarTodo();
     }
 
     /**
@@ -50,11 +73,13 @@ public class Reportes_Adm extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/busqueda.png"))); // NOI18N
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton2.setForeground(new java.awt.Color(38, 50, 56));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/limpiar.png"))); // NOI18N
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel1.setBackground(new java.awt.Color(246, 243, 234));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -121,6 +146,11 @@ public class Reportes_Adm extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -146,7 +176,242 @@ public class Reportes_Adm extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0 || fila >= mapaBloques.size()) return;
 
+        int bloque = mapaBloques.get(fila);
+        if (bloque != -1) {
+            expandido[bloque] = !expandido[bloque];
+            construirTabla();
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        Date dIni = jDateChooser1.getDate();
+        Date dFin = jDateChooser2.getDate();
+
+        if (dIni == null || dFin == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona tanto la fecha inicial como la fecha final del periodo.", "Fechas requeridas", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (dIni.after(dFin)) {
+            JOptionPane.showMessageDialog(this, "La fecha inicial no puede ser mayor a la fecha final.", "Rango inválido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        java.sql.Date sqlIni = new java.sql.Date(dIni.getTime());
+        java.sql.Date sqlFin = new java.sql.Date(dFin.getTime());
+
+        GestorSelects gestorSel = new GestorSelects();
+        repIngresos    = gestorSel.obtenerReporteAdmin("INGRESOS", sqlIni, sqlFin);
+        repOperacion   = gestorSel.obtenerReporteAdmin("OPERACION", sqlIni, sqlFin);
+        repRutas       = gestorSel.obtenerReporteAdmin("RUTAS", sqlIni, sqlFin);
+        repIncidencias = gestorSel.obtenerReporteAdmin("INCIDENCIAS", sqlIni, sqlFin);
+
+        hayConsulta = true;
+        for (int i = 0; i < expandido.length; i++) {
+            expandido[i] = false;
+        }
+        construirTabla();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        limpiarTodo();
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+
+    private void limpiarTodo() {
+        jDateChooser1.setDate(null);
+        jDateChooser2.setDate(null);
+
+        repIngresos.clear();
+        repOperacion.clear();
+        repRutas.clear();
+        repIncidencias.clear();
+        mapaBloques.clear();
+        hayConsulta = false;
+
+        for (int i = 0; i < expandido.length; i++) {
+            expandido[i] = false;
+        }
+
+        String[] columnas = {"Categoría / Concepto", "Detalle", "Cantidad", "Monto / Indicador"};
+        jTable1.setModel(new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+    }
+
+    private void construirTabla() {
+        String[] columnas = {"Categoría / Concepto", "Detalle", "Cantidad", "Monto / Indicador"};
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        mapaBloques.clear();
+
+        if (!hayConsulta) {
+            jTable1.setModel(modelo);
+            return;
+        }
+
+        int enviosIng = 0;
+        double totalIngresos = 0.0;
+        for (Object[] r : repIngresos) {
+            enviosIng += (Integer) r[2];
+            totalIngresos += (Double) r[3];
+        }
+        String f0 = expandido[0] ? "▼ " : "▶ ";
+        modelo.addRow(new Object[]{
+            f0 + "1. Ingresos por Zona", repIngresos.size() + " zonas activas",
+            enviosIng + " envíos", String.format("$%,.2f", totalIngresos)
+        });
+        mapaBloques.add(0);
+
+        if (expandido[0]) {
+            if (repIngresos.isEmpty()) {
+                modelo.addRow(new Object[]{"     Sin registros en este periodo", "", "", ""});
+                mapaBloques.add(-1);
+            } else {
+                for (Object[] r : repIngresos) {
+                    modelo.addRow(new Object[]{
+                        "     • " + r[0], r[1], r[2], String.format("$%,.2f", (Double) r[3])
+                    });
+                    mapaBloques.add(-1);
+                }
+            }
+        }
+
+        int totalEnvios = 0, entregados = 0;
+        for (Object[] r : repOperacion) {
+            int cant = (Integer) r[2];
+            totalEnvios += cant;
+            if (r[0].toString().equalsIgnoreCase("Entregado")) {
+                entregados += cant;
+            }
+        }
+        double efectividad = totalEnvios > 0 ? (entregados * 100.0 / totalEnvios) : 0.0;
+        String f1 = expandido[1] ? "▼ " : "▶ ";
+        modelo.addRow(new Object[]{
+            f1 + "2. Operación y Envíos", "Efectividad de entrega",
+            totalEnvios + " totales", String.format("%.1f%% entregados", efectividad)
+        });
+        mapaBloques.add(1);
+
+        if (expandido[1]) {
+            if (repOperacion.isEmpty()) {
+                modelo.addRow(new Object[]{"     Sin envíos en este periodo", "", "", ""});
+                mapaBloques.add(-1);
+            } else {
+                for (Object[] r : repOperacion) {
+                    double pct = totalEnvios > 0 ? ((Integer) r[2] * 100.0 / totalEnvios) : 0.0;
+                    modelo.addRow(new Object[]{
+                        "     • " + r[0], r[1], r[2], String.format("%.1f%% ($%,.2f)", pct, (Double) r[3])
+                    });
+                    mapaBloques.add(-1);
+                }
+            }
+        }
+
+        int paqRutas = 0, entRutas = 0;
+        for (Object[] r : repRutas) {
+            paqRutas += (Integer) r[2];
+            entRutas += ((Double) r[3]).intValue();
+        }
+        String f2 = expandido[2] ? "▼ " : "▶ ";
+        modelo.addRow(new Object[]{
+            f2 + "3. Desempeño de Rutas", repRutas.size() + " rutas con actividad",
+            paqRutas + " movidos", entRutas + " entregados"
+        });
+        mapaBloques.add(2);
+
+        if (expandido[2]) {
+            if (repRutas.isEmpty()) {
+                modelo.addRow(new Object[]{"     Sin rutas con envíos en este periodo", "", "", ""});
+                mapaBloques.add(-1);
+            } else {
+                for (Object[] r : repRutas) {
+                    int tot = (Integer) r[2];
+                    int ent = ((Double) r[3]).intValue();
+                    double pct = tot > 0 ? (ent * 100.0 / tot) : 0.0;
+                    modelo.addRow(new Object[]{
+                        "     • " + r[0], "Repartidor: " + r[1], tot + " paq.",
+                        String.format("%d entregados (%.0f%%)", ent, pct)
+                    });
+                    mapaBloques.add(-1);
+                }
+            }
+        }
+
+        int totalInc = 0, abiertasInc = 0;
+        for (Object[] r : repIncidencias) {
+            totalInc += (Integer) r[2];
+            abiertasInc += ((Double) r[3]).intValue();
+        }
+        String f3 = expandido[3] ? "▼ " : "▶ ";
+        modelo.addRow(new Object[]{
+            f3 + "4. Incidencias del Periodo", "Tickets registrados",
+            totalInc + " tickets", abiertasInc + " sin cerrar"
+        });
+        mapaBloques.add(3);
+
+        if (expandido[3]) {
+            if (repIncidencias.isEmpty()) {
+                modelo.addRow(new Object[]{"     Sin incidencias en este periodo", "", "", ""});
+                mapaBloques.add(-1);
+            } else {
+                for (Object[] r : repIncidencias) {
+                    int ab = ((Double) r[3]).intValue();
+                    modelo.addRow(new Object[]{
+                        "     • " + r[0], r[1], r[2], ab > 0 ? ab + " pendientes" : "Todo cerrado"
+                    });
+                    mapaBloques.add(-1);
+                }
+            }
+        }
+
+        jTable1.setModel(modelo);
+        aplicarEstiloAcordeon();
+    }
+
+    private void aplicarEstiloAcordeon() {
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+
+                Component c = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+
+                boolean esEncabezado = row < mapaBloques.size() && mapaBloques.get(row) != -1;
+
+                if (isSelected) {
+                    c.setBackground(new Color(77, 182, 172));
+                    c.setForeground(Color.WHITE);
+                } else if (esEncabezado) {
+                    c.setBackground(new Color(224, 242, 241));
+                    c.setForeground(new Color(0, 105, 92));
+                    c.setFont(c.getFont().deriveFont(Font.BOLD));
+                } else {
+                    c.setBackground(new Color(246, 243, 234));
+                    c.setForeground(new Color(38, 50, 56));
+                    c.setFont(c.getFont().deriveFont(Font.PLAIN));
+                }
+                return c;
+            }
+        };
+
+        for (int i = 0; i < jTable1.getColumnCount(); i++) {
+            jTable1.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;

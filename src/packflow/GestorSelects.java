@@ -17,6 +17,8 @@ import javax.swing.table.DefaultTableModel;
 import org.mindrot.jbcrypt.BCrypt;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GestorSelects {
     PackFlow BD = new PackFlow();
@@ -280,4 +282,229 @@ public class GestorSelects {
         return null;
     }
     
+    public DefaultTableModel listarListaPrecios() {
+        String[] columnas = {"ID", "Zona", "Peso Base", "Precio Base", "Exceso Peso", "Costo Manejo", "Estado"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+        String sql = "{CALL pa_listar_lista_precios()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{
+                    rs.getInt("ID"),
+                    rs.getString("Zona"),
+                    String.format("%.2f", rs.getDouble("Peso Base")),
+                    String.format("%.2f", rs.getDouble("Precio Base")),
+                    String.format("%.2f", rs.getDouble("Exceso Peso")),
+                    String.format("%.2f", rs.getDouble("Costo Manejo")),
+                    rs.getString("Estado")
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar la lista de precios: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+    
+    public DefaultTableModel listarIncidenciasGestion() {
+        String[] columnas = {"ID", "Guía", "Tipo", "Estado", "Días", "Fecha", "Descripción"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+        String sql = "{CALL pa_listar_incidencias_gestion()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{
+                    rs.getInt("ID_Inciden"),
+                    rs.getString("Guia_Env"),
+                    rs.getString("Tipo_Inc"),
+                    rs.getString("Estado_Inc"),
+                    rs.getInt("Dias_Transcurridos"),
+                    rs.getString("Fecha_Inc"),
+                    rs.getString("Desc_Inc")
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar incidencias: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+    
+    public DefaultTableModel listarVehiculos() {
+        String[] columnas = {"Placas", "Modelo", "Póliza Seguro", "Capacidad (kg)", "Estado"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+        String sql = "{CALL pa_listar_vehiculos()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+
+            while (rs.next()) {
+                modelo.addRow(new Object[]{
+                    rs.getString("Placas"),
+                    rs.getString("Modelo"),
+                    rs.getString("Póliza Seguro"),
+                    String.format("%.2f", rs.getDouble("Capacidad (kg)")),
+                    rs.getString("Estado")
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar la flotilla: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+    
+    public List<Object[]> obtenerRutasPorEstado(boolean soloActivas) {
+        List<Object[]> lista = new ArrayList<>();
+        String sql = soloActivas ? "{CALL pa_listar_rutas_activas()}" : "{CALL pa_listar_rutas_deshabilitadas()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+            while (rs.next()) {
+                lista.add(new Object[]{
+                    rs.getString("Folio_Rut"),
+                    rs.getString("Placa_Veh"),
+                    rs.getString("Licencia_Rep"),
+                    String.format("%.2f / %.2f", rs.getDouble("CargaAct_Rut"), rs.getDouble("LimiteCarg_Rut")),
+                    rs.getInt("ID_Precio") + " - " + rs.getString("NombreZona_Pre"),
+                    rs.getDouble("LimiteCarg_Rut"), // índice 5 (dato interno)
+                    rs.getString("Estado_Rut")      // índice 6 (dato interno)
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar rutas: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return lista;
+    }
+
+    public List<String> obtenerDisponiblesRuta(String tipo) {
+        List<String> opciones = new ArrayList<>();
+        String sql = "{CALL pa_obtener_disponibles_ruta(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, tipo);
+            try (ResultSet rs = star.executeQuery()) {
+                while (rs.next()) {
+                    opciones.add(rs.getString("Opcion"));
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar opciones (" + tipo + "): " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return opciones;
+    }
+ 
+    public DefaultTableModel listarPaquetesAsignados(String guia) {
+        String[] columnas = {"Guía", "Ruta", "Estado", "Zona"};
+        DefaultTableModel modelo = crearModeloNoEditable(columnas);
+        String sql = "{CALL pa_listar_paquetes_asignados(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            if (guia == null || guia.trim().isEmpty()) {
+                star.setNull(1, java.sql.Types.VARCHAR);
+            } else {
+                star.setString(1, guia.trim());
+            }
+
+            try (ResultSet rs = star.executeQuery()) {
+                while (rs.next()) {
+                    modelo.addRow(new Object[]{
+                        rs.getString("Guia_Env"),
+                        rs.getString("Folio_Rut"),
+                        rs.getString("Estado_Env"),
+                        rs.getString("Zona")
+                    });
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al buscar paquetes: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return modelo;
+    }
+
+    public List<Object[]> obtenerGuiasPendientesRuta() {
+        List<Object[]> lista = new ArrayList<>();
+        String sql = "{CALL pa_listar_guias_pendientes_ruta()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+            while (rs.next()) {
+                lista.add(new Object[]{
+                    rs.getString("Guia_Env"),
+                    rs.getString("Prioridad_Env"),
+                    rs.getString("Zona"),
+                    String.format("%.2f kg", rs.getDouble("Peso_Real"))
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar guías pendientes: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return lista;
+    }
+
+    public List<String> obtenerRutasDisponiblesPaquete() {
+        List<String> opciones = new ArrayList<>();
+        String sql = "{CALL pa_listar_rutas_disponibles_paquete()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+            while (rs.next()) {
+                opciones.add(rs.getString("Opcion"));
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar rutas activas: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return opciones;
+    }
+    
+    public List<Object[]> obtenerDatosDashboardRutas() {
+        List<Object[]> lista = new ArrayList<>();
+        String sql = "{CALL pa_dashboard_rutas()}";
+
+        try (CallableStatement star = cone.prepareCall(sql);
+             ResultSet rs = star.executeQuery()) {
+            while (rs.next()) {
+                double carga  = rs.getDouble("CargaAct_Rut");
+                double limite = rs.getDouble("LimiteCarg_Rut");
+                int pct       = Math.min(rs.getInt("Ocupacion"), 100);
+
+                lista.add(new Object[]{
+                    rs.getString("Folio_Rut"),
+                    rs.getString("Conductor"),
+                    rs.getInt("Paquetes"),
+                    String.format("%.1f / %.1f kg", carga, limite),
+                    pct
+                });
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar el dashboard: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return lista;
+    }
+    
+    public List<Object[]> obtenerReporteAdmin(String tipo, java.sql.Date fechaIni, java.sql.Date fechaFin) {
+        List<Object[]> lista = new ArrayList<>();
+        String sql = "{CALL pa_reporte_administrativo(?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, tipo);
+            star.setDate(2, fechaIni);
+            star.setDate(3, fechaFin);
+
+            try (ResultSet rs = star.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Object[]{
+                        rs.getString("Concepto"),
+                        rs.getString("Detalle"),
+                        rs.getInt("Cantidad"),
+                        rs.getDouble("Valor")
+                    });
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al generar reporte (" + tipo + "): " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+        }
+        return lista;
+    }
 }

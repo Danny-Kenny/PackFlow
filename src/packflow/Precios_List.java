@@ -8,13 +8,27 @@ package packflow;
  *
  * @author Danny
  */
+import javax.swing.JOptionPane;
+
 public class Precios_List extends javax.swing.JPanel {
 
     /**
      * Creates new form Precios_List
      */
+    private int idPrecioSeleccionado = -1;
+    
     public Precios_List() {
         initComponents();
+        MuestraText.poner(jTextField1, "Ej. Zona Centro");
+        MuestraText.poner(jTextField2, "Ej. 5.00");
+        MuestraText.poner(jTextField3, "Ej. 150.00");
+        MuestraText.poner(jTextField4, "Ej. 25.00");
+        MuestraText.poner(jTextField5, "Ej. 30.00");  
+        
+        jLabel15.setText("Ninguna");
+        jCheckBox1.setSelected(false);
+
+        cargarTabla();
     }
 
     /**
@@ -57,6 +71,7 @@ public class Precios_List extends javax.swing.JPanel {
         jLabel14 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
+        jCheckBox1 = new javax.swing.JCheckBox();
 
         jPanel1.setBackground(new java.awt.Color(246, 243, 234));
 
@@ -107,33 +122,29 @@ public class Precios_List extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
         jTextField3.addActionListener(this::jTextField3ActionPerformed);
 
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField4.setText("jTextField4");
 
         jTextField5.setBackground(new java.awt.Color(246, 243, 234));
         jTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField5.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField5.setText("jTextField5");
 
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Crear");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jScrollPane1.setBackground(new java.awt.Color(246, 243, 234));
         jScrollPane1.setBorder(null);
@@ -153,6 +164,11 @@ public class Precios_List extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 3, 22)); // NOI18N
@@ -190,28 +206,25 @@ public class Precios_List extends javax.swing.JPanel {
         jTextField6.setBackground(new java.awt.Color(246, 243, 234));
         jTextField6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField6.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField6.setText("jTextField6");
 
         jTextField7.setBackground(new java.awt.Color(246, 243, 234));
         jTextField7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField7.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField7.setText("jTextField7");
 
         jTextField8.setBackground(new java.awt.Color(246, 243, 234));
         jTextField8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField8.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField8.setText("jTextField8");
 
         jTextField9.setBackground(new java.awt.Color(246, 243, 234));
         jTextField9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField9.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField9.setText("jTextField9");
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 19)); // NOI18N
         jButton2.setForeground(new java.awt.Color(38, 50, 56));
         jButton2.setText("Actualizar");
         jButton2.setToolTipText("");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(38, 50, 56));
@@ -219,13 +232,16 @@ public class Precios_List extends javax.swing.JPanel {
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel15.setText("jLabel15");
 
         jButton3.setBackground(new java.awt.Color(201, 59, 59));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 19)); // NOI18N
         jButton3.setForeground(new java.awt.Color(246, 243, 234));
         jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/eliminar.png"))); // NOI18N
         jButton3.setText("Eliminar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        jCheckBox1.setBackground(new java.awt.Color(246, 243, 234));
+        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -261,7 +277,6 @@ public class Precios_List extends javax.swing.JPanel {
                         .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel9)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel12)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -281,12 +296,17 @@ public class Precios_List extends javax.swing.JPanel {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel14)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jCheckBox1))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(67, 67, 67)
                                 .addComponent(jButton3)
                                 .addGap(67, 67, 67)
-                                .addComponent(jButton2))))
+                                .addComponent(jButton2))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(158, 158, 158)
+                                .addComponent(jLabel9))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -297,7 +317,7 @@ public class Precios_List extends javax.swing.JPanel {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(18, 18, 18)
                                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 545, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -344,9 +364,11 @@ public class Precios_List extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel9)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel14)
-                            .addComponent(jLabel15))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jCheckBox1, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel14)
+                                .addComponent(jLabel15)))
                         .addGap(21, 21, 21)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel10)
@@ -374,7 +396,7 @@ public class Precios_List extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -386,11 +408,144 @@ public class Precios_List extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField3ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String nombreZona = jTextField1.getText().trim();
+        String strPesoBase = jTextField2.getText().trim();
+        String strPrecioBase = jTextField3.getText().trim();
+        String strExcesoPeso = jTextField4.getText().trim();
+        String strCostoManejo = jTextField5.getText().trim();
+        double pesoBase, precioBase, excesoPeso, costoManejo;
+        
+        if (nombreZona.isEmpty() || nombreZona.startsWith("Ej.") || strPesoBase.isEmpty() || strPesoBase.startsWith("Ej.") || strPrecioBase.isEmpty() || strPrecioBase.startsWith("Ej.")
+                || strExcesoPeso.isEmpty() || strExcesoPeso.startsWith("Ej.") || strCostoManejo.isEmpty() || strCostoManejo.startsWith("Ej.")) {
+            JOptionPane.showMessageDialog(this, "Completa todos los campos para registrar la zona.", "Campos requeridos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        try {
+            pesoBase = Double.parseDouble(strPesoBase);
+            precioBase = Double.parseDouble(strPrecioBase);
+            excesoPeso = Double.parseDouble(strExcesoPeso);
+            costoManejo = Double.parseDouble(strCostoManejo);
 
+            if (pesoBase < 0 || precioBase < 0 || excesoPeso < 0 || costoManejo < 0) {
+                JOptionPane.showMessageDialog(this, "Los pesos y precios no pueden ser números negativos.", "Valores inválidos", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa únicamente valores numéricos válidos en peso y precios.", "Formato incorrecto", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        GestorInserts gestorIns = new GestorInserts();
+        if (gestorIns.guardarListaPrecios(nombreZona, pesoBase, precioBase, excesoPeso, costoManejo)) {
+            JOptionPane.showMessageDialog(this, "Zona '" + nombreZona + "' guardada correctamente.", "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+            
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextField3.setText("");
+            jTextField4.setText("");
+            jTextField5.setText("");
+
+            cargarTabla();
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) return;        
+
+        idPrecioSeleccionado = Integer.parseInt(jTable1.getValueAt(fila, 0).toString());
+        String zona = jTable1.getValueAt(fila, 1).toString();
+        String estado = jTable1.getValueAt(fila, 6).toString();
+
+        jLabel15.setText(idPrecioSeleccionado + " - " + zona);
+        jCheckBox1.setSelected(estado.equalsIgnoreCase("Activa"));
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (idPrecioSeleccionado == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero una lista de precios de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "¿Seguro que deseas desactivar la lista seleccionada (" + jLabel15.getText() + ")?", "Confirmar Eliminación", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+            GestorDelete gestorDel = new GestorDelete();
+            if (gestorDel.eliminarListaPrecios(idPrecioSeleccionado)) {
+                JOptionPane.showMessageDialog(this, "Lista de precios marcada como 'Inactiva' correctamente.", "Eliminación Exitosa", JOptionPane.INFORMATION_MESSAGE);
+                limpiarActualizacion();
+                cargarTabla();
+            }
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        if (idPrecioSeleccionado == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero una lista de precios de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String strPrecioBase  = jTextField6.getText().trim();
+        String strPesoBase    = jTextField7.getText().trim();
+        String strCostoManejo = jTextField8.getText().trim();
+        String strExcesoPeso  = jTextField9.getText().trim();
+
+        Double precioBase  = null;
+        Double pesoBase    = null;
+        Double costoManejo = null;
+        Double excesoPeso  = null;
+
+        try {
+            if (!strPrecioBase.isEmpty())  precioBase  = Double.parseDouble(strPrecioBase);
+            if (!strPesoBase.isEmpty())    pesoBase    = Double.parseDouble(strPesoBase);
+            if (!strCostoManejo.isEmpty()) costoManejo = Double.parseDouble(strCostoManejo);
+            if (!strExcesoPeso.isEmpty())  excesoPeso  = Double.parseDouble(strExcesoPeso);
+
+            if ((precioBase != null && precioBase < 0)
+                    || (pesoBase != null && pesoBase < 0)
+                    || (costoManejo != null && costoManejo < 0)
+                    || (excesoPeso != null && excesoPeso < 0)) {
+                JOptionPane.showMessageDialog(this, "Los montos y pesos no pueden ser negativos.", "Valores inválidos", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa únicamente valores numéricos válidos en los campos que deseas modificar.", "Formato incorrecto", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String estado = jCheckBox1.isSelected() ? "Activa" : "Inactiva";
+
+        GestorUpadates gestorUpd = new GestorUpadates();
+        if (gestorUpd.actualizarListaPrecios(idPrecioSeleccionado, pesoBase, precioBase, excesoPeso, costoManejo, estado)) {
+            JOptionPane.showMessageDialog(this, "Lista de precios actualizada correctamente.", "Actualización Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+            limpiarActualizacion();
+            cargarTabla();
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void cargarTabla() {
+        GestorSelects gestorSel = new GestorSelects();
+        jTable1.setModel(gestorSel.listarListaPrecios());
+    }    
+    
+    private void limpiarActualizacion() {
+        idPrecioSeleccionado = -1;
+        jLabel15.setText("Ninguna");
+        jCheckBox1.setSelected(false);
+        jTextField6.setText("");
+        jTextField7.setText("");
+        jTextField8.setText("");
+        jTextField9.setText("");
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

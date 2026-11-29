@@ -8,13 +8,29 @@ package packflow;
  *
  * @author Danny
  */
+import javax.swing.JOptionPane;
+
 public class Incidencias_Gestion extends javax.swing.JPanel {
 
     /**
      * Creates new form Incidencias_Gestion
      */
+    private String estadoActualTicket = "";
+    
     public Incidencias_Gestion() {
         initComponents();
+        
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jTextArea1.setEditable(false);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextArea1.setText("");
+
+        cargarTabla();
     }
 
     /**
@@ -60,6 +76,11 @@ public class Incidencias_Gestion extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jLabel1.setBackground(new java.awt.Color(246, 243, 234));
@@ -86,23 +107,22 @@ public class Incidencias_Gestion extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Actualizar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jTextField1.setEditable(false);
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setEditable(false);
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "En_Revisión", "Abierta", "Cerrada" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "En_Revisión", "Cerrada" }));
 
         jScrollPane2.setBackground(new java.awt.Color(246, 243, 234));
         jScrollPane2.setForeground(new java.awt.Color(38, 50, 56));
@@ -195,6 +215,127 @@ public class Incidencias_Gestion extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String strId = jTextField1.getText().trim();
+
+        if (strId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero una incidencia de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (estadoActualTicket.equalsIgnoreCase("Cerrada")) {
+            JOptionPane.showMessageDialog(this, "Esta incidencia ya está cerrada y no puede volver a abrirse.", "Acción bloqueada", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int idInciden = Integer.parseInt(strId);
+        String nuevoEstado = jComboBox1.getSelectedItem().toString();
+
+        GestorUpadates gestorUpd = new GestorUpadates();
+        if (gestorUpd.actualizarIncidencia(idInciden, nuevoEstado, Sesion.getUsuario())) {
+            String msg = nuevoEstado.equals("Cerrada")
+                    ? "Incidencia #" + idInciden + " cerrada.\nEl envío regresó a su último estado registrado."
+                    : "Incidencia #" + idInciden + " actualizada a '" + nuevoEstado + "'.";
+
+            JOptionPane.showMessageDialog(this, msg, "Actualización Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+            estadoActualTicket = "";
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextArea1.setText("");
+            jComboBox1.setEnabled(true);
+            jButton1.setEnabled(true);
+            cargarTabla();
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) return;        
+
+        String id     = jTable1.getValueAt(fila, 0).toString();
+        String guia   = jTable1.getValueAt(fila, 1).toString();
+        String estado = jTable1.getValueAt(fila, 3).toString();
+        String desc   = jTable1.getValueAt(fila, 6).toString();
+
+        estadoActualTicket = estado;
+        jTextField1.setText(id);
+        jTextField2.setText(guia);
+        jTextArea1.setText(desc);
+
+        if (estado.equalsIgnoreCase("Cerrada")) {
+            jComboBox1.setSelectedItem("Cerrada");
+            jComboBox1.setEnabled(false);
+            jButton1.setEnabled(false);
+        } else {
+            jComboBox1.setEnabled(true);
+            jButton1.setEnabled(true);
+            if (estado.equals("En_Revisión")) {
+                jComboBox1.setSelectedItem("Cerrada");
+            } else {
+                jComboBox1.setSelectedItem("En_Revisión");
+            }
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void cargarTabla() {
+        GestorSelects gestorSel = new GestorSelects();
+        jTable1.setModel(gestorSel.listarIncidenciasGestion());
+
+        // Ocultar la columna 6 (Descripción) para que la tabla se vea limpia
+        jTable1.getColumnModel().getColumn(6).setMinWidth(0);
+        jTable1.getColumnModel().getColumn(6).setMaxWidth(0);
+        jTable1.getColumnModel().getColumn(6).setWidth(0);
+
+        aplicarColoresTriage();
+    }
+    
+    private void aplicarColoresTriage() {
+        javax.swing.table.DefaultTableCellRenderer renderer = new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(
+                    javax.swing.JTable table, Object value, boolean isSelected,
+                    boolean hasFocus, int row, int column) {
+
+                java.awt.Component c = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+
+                if (isSelected) {
+                    c.setBackground(new java.awt.Color(77, 182, 172));
+                    c.setForeground(java.awt.Color.WHITE);
+                    return c;
+                }
+
+                String estado = table.getValueAt(row, 3).toString();
+                int dias = Integer.parseInt(table.getValueAt(row, 4).toString());
+
+                if (estado.equalsIgnoreCase("Cerrada")) {
+                    // Cerrados al final: gris neutro
+                    c.setBackground(new java.awt.Color(224, 224, 224));
+                    c.setForeground(new java.awt.Color(97, 97, 97));
+                } else if (dias >= 30) {
+                    // 30 días o más: Rojo
+                    c.setBackground(new java.awt.Color(255, 205, 210));
+                    c.setForeground(new java.awt.Color(183, 28, 28));
+                } else if (dias >= 15) {
+                    // 15 a 29 días: Amarillo
+                    c.setBackground(new java.awt.Color(255, 249, 196));
+                    c.setForeground(new java.awt.Color(130, 80, 0));
+                } else {
+                    // 0 a 14 días: Verde
+                    c.setBackground(new java.awt.Color(200, 230, 201));
+                    c.setForeground(new java.awt.Color(27, 94, 32));
+                }
+
+                return c;
+            }
+        };
+
+        for (int i = 0; i < jTable1.getColumnCount(); i++) {
+            jTable1.getColumnModel().getColumn(i).setCellRenderer(renderer);
+        }
+    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

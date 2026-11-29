@@ -8,13 +8,21 @@ package packflow;
  *
  * @author lenovo
  */
+import javax.swing.JOptionPane;
+
 public class Est_Vehiculo extends javax.swing.JPanel {
 
     /**
      * Creates new form Est_Vehiculo
      */
+    private String placaSeleccionada = "";
+    private String estadoSeleccionado = "";
+    
     public Est_Vehiculo() {
         initComponents();
+        
+        limpiarFormulario();
+        cargarTabla();
     }
 
     /**
@@ -75,32 +83,33 @@ public class Est_Vehiculo extends javax.swing.JPanel {
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox1.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Averiado", "Fuera Serivicio", "Libre", "Ruta" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Averiado", "Fuera Servicio", "Libre", "Ruta" }));
 
         jTextField1.setEditable(false);
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setEditable(false);
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setText("Actualizar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox1.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox1.setText("Placas");
+        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
 
         jCheckBox2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox2.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox2.setText("Estado");
+        jCheckBox2.addActionListener(this::jCheckBox2ActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 3, 22)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(38, 50, 56));
@@ -120,6 +129,11 @@ public class Est_Vehiculo extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(jTable1);
 
         jButton2.setBackground(new java.awt.Color(201, 59, 59));
@@ -127,6 +141,7 @@ public class Est_Vehiculo extends javax.swing.JPanel {
         jButton2.setForeground(new java.awt.Color(246, 243, 234));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/eliminar.png"))); // NOI18N
         jButton2.setText("Eliminar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -215,7 +230,131 @@ public class Est_Vehiculo extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        if (placaSeleccionada.isEmpty()) {
+            JOptionPane.showMessageDialog(this,"Selecciona primero un vehículo de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
+        if (!jCheckBox1.isSelected() && !jCheckBox2.isSelected()) {
+            JOptionPane.showMessageDialog(this,"Marca al menos una casilla (Placas o Estado) para actualizar.", "Sin cambios seleccionados", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String placaNueva = null;
+        if (jCheckBox1.isSelected()) {
+            placaNueva = jTextField1.getText().trim().toUpperCase();
+            if (placaNueva.isEmpty() || placaNueva.length() > 10) {
+                JOptionPane.showMessageDialog(this,"Ingresa placas válidas (máximo 10 caracteres).", "Placas inválidas", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+
+        String nuevoEstado = jCheckBox2.isSelected()
+                ? jComboBox1.getSelectedItem().toString()
+                : null;
+
+        GestorUpadates gestorUpd = new GestorUpadates();
+        if (gestorUpd.actualizarVehiculo(placaSeleccionada, placaNueva, nuevoEstado)) {
+            JOptionPane.showMessageDialog(this,"Vehículo actualizado correctamente.", "Actualización Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+            limpiarFormulario();
+            cargarTabla();
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        if (placaSeleccionada.isEmpty()) {
+            jCheckBox1.setSelected(false);
+            JOptionPane.showMessageDialog(this, "Selecciona primero un vehículo de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (jCheckBox1.isSelected()) {
+            jTextField1.setText("");
+            jTextField1.setEditable(true);
+            jTextField1.requestFocus();
+        } else {
+            jTextField1.setText(placaSeleccionada);
+            jTextField1.setEditable(false);
+        }
+    }//GEN-LAST:event_jCheckBox1ActionPerformed
+
+    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
+        if (placaSeleccionada.isEmpty()) {
+            jCheckBox2.setSelected(false);
+            JOptionPane.showMessageDialog(this, "Selecciona primero un vehículo de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (jCheckBox2.isSelected()) {
+            jTextField2.setText("");
+            jComboBox1.setEnabled(true);
+        } else {
+            jTextField2.setText(estadoSeleccionado);
+            jComboBox1.setSelectedItem(estadoSeleccionado);
+            jComboBox1.setEnabled(false);
+        }
+    }//GEN-LAST:event_jCheckBox2ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) {
+            return;
+        }
+
+        placaSeleccionada  = jTable1.getValueAt(fila, 0).toString();
+        estadoSeleccionado = jTable1.getValueAt(fila, 4).toString();
+
+        jTextField1.setText(placaSeleccionada);
+        jTextField2.setText(estadoSeleccionado);
+        jComboBox1.setSelectedItem(estadoSeleccionado);
+
+        // Bloque de textfield y combobox hasta que se le brinde la palomita
+        jCheckBox1.setSelected(false);
+        jCheckBox2.setSelected(false);
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jComboBox1.setEnabled(false);
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        if (placaSeleccionada.isEmpty()) {
+            JOptionPane.showMessageDialog(this,"Selecciona primero un vehículo de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,"¿Seguro que deseas dar de baja (Fuera Servicio) el vehículo " + placaSeleccionada + "?", "Confirmar Baja", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            GestorDelete gestorDel = new GestorDelete();
+            if (gestorDel.eliminarVehiculo(placaSeleccionada)) {
+                JOptionPane.showMessageDialog(this,"Vehículo " + placaSeleccionada + " marcado como 'Fuera Servicio'.", "Baja Exitosa", JOptionPane.INFORMATION_MESSAGE);
+
+                limpiarFormulario();
+                cargarTabla();
+            }
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+
+    private void cargarTabla() {
+        GestorSelects gestorSel = new GestorSelects();
+        jTable1.setModel(gestorSel.listarVehiculos());
+    }
+
+    private void limpiarFormulario() {
+        placaSeleccionada = "";
+        estadoSeleccionado = "";
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jCheckBox1.setSelected(false);
+        jCheckBox2.setSelected(false);
+        jComboBox1.setEnabled(false);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -228,7 +367,6 @@ public class Est_Vehiculo extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;

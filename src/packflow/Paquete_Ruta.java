@@ -8,21 +8,32 @@ package packflow;
  *
  * @author lenovo
  */
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+
 public class Paquete_Ruta extends javax.swing.JPanel {
 
     /**
      * Creates new form Paquete_Ruta
      */
     DashboardSwingPanel dashboard = new DashboardSwingPanel();
-    
+    private List<Object[]> guiasPendientes = new ArrayList<>();
     
     public Paquete_Ruta() {
         initComponents();        
         jScrollPane1.setViewportView(dashboard);
-            dashboard.setOnRutaSeleccionada((folioRuta, conductor) -> {
-        System.out.println("Ruta seleccionada -> " + folioRuta + " | Conductor: " + conductor);
-        });
         
+        dashboard.setOnRutaSeleccionada((folioRuta, conductor) -> {
+            seleccionarRutaEnCombo(jComboBox1, folioRuta);
+            seleccionarRutaEnCombo(jComboBox3, folioRuta);
+        });
+
+        jTextField1.setText("");
+        jTextField6.setEditable(false);
+        jTextField6.setText("");
+        recargarTodo();
     }
 
     /**
@@ -43,21 +54,21 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
         jTextField3 = new javax.swing.JTextField();
         jTextField4 = new javax.swing.JTextField();
         jTextField5 = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jButton2 = new javax.swing.JButton();
+        jComboBox4 = new javax.swing.JComboBox<>();
         jPanel4 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
         jTextField6 = new javax.swing.JTextField();
-        jTextField7 = new javax.swing.JTextField();
         jComboBox2 = new javax.swing.JComboBox<>();
+        jComboBox3 = new javax.swing.JComboBox<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
@@ -97,21 +108,19 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(38, 50, 56));
         jLabel5.setText("Prioridad:");
 
-        jTextField2.setBackground(new java.awt.Color(246, 243, 234));
-        jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
-
+        jTextField3.setEditable(false);
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
         jTextField3.setText("jTextField3");
 
+        jTextField4.setEditable(false);
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
         jTextField4.setText("jTextField4");
 
+        jTextField5.setEditable(false);
         jTextField5.setBackground(new java.awt.Color(246, 243, 234));
         jTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField5.setForeground(new java.awt.Color(38, 50, 56));
@@ -131,6 +140,13 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(38, 50, 56));
         jButton2.setText("Asignar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jComboBox4.setBackground(new java.awt.Color(246, 243, 234));
+        jComboBox4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jComboBox4.setForeground(new java.awt.Color(38, 50, 56));
+        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox4.addActionListener(this::jComboBox4ActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -145,8 +161,8 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                                 .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
                                     .addComponent(jLabel2)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addComponent(jLabel4))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -154,7 +170,7 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                                 .addComponent(jLabel5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addGap(0, 7, Short.MAX_VALUE))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -176,9 +192,9 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                 .addGap(16, 16, 16)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel5)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
@@ -217,21 +233,22 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(38, 50, 56));
         jButton3.setText("Actualizar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jTextField6.setBackground(new java.awt.Color(246, 243, 234));
         jTextField6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField6.setForeground(new java.awt.Color(38, 50, 56));
         jTextField6.setText("jTextField6");
 
-        jTextField7.setBackground(new java.awt.Color(246, 243, 234));
-        jTextField7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTextField7.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField7.setText("jTextField7");
-
         jComboBox2.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jComboBox2.setForeground(new java.awt.Color(38, 50, 56));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Despacho", "En Ruta", "Entregado", "Fallido", "Devuelto" }));
+
+        jComboBox3.setBackground(new java.awt.Color(246, 243, 234));
+        jComboBox3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jComboBox3.setForeground(new java.awt.Color(38, 50, 56));
+        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -246,11 +263,11 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                 .addGap(25, 25, 25)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jTextField6, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE)
-                    .addComponent(jTextField7)
                     .addComponent(jComboBox2, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(10, 10, 10)
-                        .addComponent(jButton3)))
+                        .addComponent(jButton3))
+                    .addComponent(jComboBox3, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(120, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -263,7 +280,7 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
@@ -293,6 +310,11 @@ public class Paquete_Ruta extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(jTable1);
 
         jLabel1.setBackground(new java.awt.Color(246, 243, 234));
@@ -309,6 +331,7 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(38, 50, 56));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/busqueda.png"))); // NOI18N
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -364,13 +387,141 @@ public class Paquete_Ruta extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jComboBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox4ActionPerformed
+        mostrarDetalleGuiaSeleccionada();
+    }//GEN-LAST:event_jComboBox4ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        String guia = jTextField1.getText().trim();
+        jTable1.setModel(new GestorSelects().listarPaquetesAsignados(guia));
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) return;
+
+        String guia   = jTable1.getValueAt(fila, 0).toString();
+        String ruta   = jTable1.getValueAt(fila, 1).toString();
+        String estado = jTable1.getValueAt(fila, 2).toString();
+
+        jTextField6.setText(guia);
+        seleccionarRutaEnCombo(jComboBox3, ruta);
+        jComboBox2.setSelectedItem(estado);
+
+        jTabbedPane1.setSelectedIndex(1);
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        if (guiasPendientes.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No hay paquetes pendientes por asignar.", "Sin paquetes", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String opRuta = jComboBox1.getSelectedItem().toString();
+        if (opRuta.startsWith("Sin ")) {
+            JOptionPane.showMessageDialog(this, "No hay rutas activas disponibles.", "Sin rutas", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String guia = jComboBox4.getSelectedItem().toString();
+        String folioRuta = opRuta.split(" - ")[0].trim();
+
+        if (new GestorUpadates().asignarPaqueteRuta(guia, folioRuta, Sesion.getUsuario())) {
+            JOptionPane.showMessageDialog(this, "Paquete " + guia + " asignado a la ruta " + folioRuta + ".", "Asignación Exitosa", JOptionPane.INFORMATION_MESSAGE);
+            recargarTodo();
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        String guia = jTextField6.getText().trim();
+        if (guia.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero un paquete asignado de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String opRuta = jComboBox3.getSelectedItem().toString();
+        if (opRuta.startsWith("Sin ")) {
+            JOptionPane.showMessageDialog(this, "No hay rutas activas disponibles.", "Sin rutas", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String nuevaRuta   = opRuta.split(" - ")[0].trim();
+        String nuevoEstado = jComboBox2.getSelectedItem().toString();
+
+        if (new GestorUpadates().actualizarPaqueteRuta(guia, nuevaRuta, nuevoEstado, Sesion.getUsuario())) {
+            JOptionPane.showMessageDialog(this, "Paquete " + guia + " actualizado correctamente.", "Actualización Exitosa", JOptionPane.INFORMATION_MESSAGE);
+            recargarTodo();
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+
+    private void recargarTodo() {
+        GestorSelects gestorSel = new GestorSelects();
+        jTable1.setModel(gestorSel.listarPaquetesAsignados(null));
+
+        guiasPendientes = gestorSel.obtenerGuiasPendientesRuta();
+        DefaultComboBoxModel<String> modGuias = new DefaultComboBoxModel<>();
+        if (guiasPendientes.isEmpty()) {
+            modGuias.addElement("Sin paquetes pendientes");
+        } else {
+            for (Object[] g : guiasPendientes) {
+                modGuias.addElement(g[0].toString());
+            }
+        }
+        jComboBox4.setModel(modGuias);
+        mostrarDetalleGuiaSeleccionada();
+
+        List<String> rutas = gestorSel.obtenerRutasDisponiblesPaquete();
+        cargarCombo(jComboBox1, rutas, "Sin rutas activas");
+        cargarCombo(jComboBox3, rutas, "Sin rutas activas");
+
+        jTextField6.setText("");
+        dashboard.actualizarDashboard();
+    }
+
+    private void cargarCombo(javax.swing.JComboBox<String> combo, List<String> items, String textoVacio) {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        if (items.isEmpty()) {
+            model.addElement(textoVacio);
+        } else {
+            for (String item : items) {
+                model.addElement(item);
+            }
+        }
+        combo.setModel(model);
+    }
+
+    private void mostrarDetalleGuiaSeleccionada() {
+        int idx = jComboBox4.getSelectedIndex();
+        if (guiasPendientes.isEmpty() || idx < 0 || idx >= guiasPendientes.size()) {
+            jTextField5.setText("");
+            jTextField4.setText("");
+            jTextField3.setText("");
+            return;
+        }
+        Object[] g = guiasPendientes.get(idx);
+        jTextField5.setText(g[1].toString()); // Prioridad
+        jTextField4.setText(g[2].toString()); // Zona destino
+        jTextField3.setText(g[3].toString()); // Peso
+    }
+
+    private void seleccionarRutaEnCombo(javax.swing.JComboBox<String> combo, String folioRuta) {
+        for (int i = 0; i < combo.getItemCount(); i++) {
+            if (combo.getItemAt(i).startsWith(folioRuta + " - ")) {
+                combo.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JComboBox<String> jComboBox3;
+    private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -389,11 +540,9 @@ public class Paquete_Ruta extends javax.swing.JPanel {
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JTextField jTextField5;
     private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField7;
     // End of variables declaration//GEN-END:variables
 }

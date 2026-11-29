@@ -170,5 +170,67 @@ public class GestorInserts {
         }
         return -1;
     }
+ 
+    public boolean guardarListaPrecios(String nombreZona, double pesoBase, double precioBase,
+                                       double excesoPeso, double costoManejo) {
+        String sql = "{CALL pa_guardar_lista_precios(?, ?, ?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, nombreZona);
+            star.setDouble(2, pesoBase);
+            star.setDouble(3, precioBase);
+            star.setDouble(4, excesoPeso);
+            star.setDouble(5, costoManejo);
+
+            star.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al guardar la zona de precios: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+    }
     
+    public boolean registrarVehiculo(String placa, String modelo, String seguro, double capacidad) {
+        String sql = "{CALL pa_guardar_vehiculo(?, ?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, placa);
+            star.setString(2, modelo);
+            star.setString(3, seguro);
+            star.setDouble(4, capacidad);
+
+            star.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                JOptionPane.showMessageDialog(null, "Ya existe un vehículo registrado con las placas: " + placa, "Placas duplicadas", JOptionPane.WARNING_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al registrar vehículo: " + e.getMessage(), "Error BD", JOptionPane.ERROR_MESSAGE);
+            }
+            return false;
+        }
+    }
+    
+    public boolean crearRuta(String folio, String placa, String licencia, int idPrecio, double limiteCarga) {
+        String sql = "{CALL pa_crear_ruta_estatica(?, ?, ?, ?, ?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            star.setString(1, folio);
+            star.setString(2, placa);
+            star.setString(3, licencia);
+            star.setInt(4, idPrecio);
+            star.setDouble(5, limiteCarga);
+
+            star.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                JOptionPane.showMessageDialog(null, "Ya existe una ruta registrada con el folio: " + folio, "Folio duplicado", JOptionPane.WARNING_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Aviso de Ruta", JOptionPane.WARNING_MESSAGE);
+            }
+            return false;
+        }
+    }
 }

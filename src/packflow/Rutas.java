@@ -8,13 +8,35 @@ package packflow;
  *
  * @author lenovo
  */
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class Rutas extends javax.swing.JPanel {
 
     /**
      * Creates new form Rutas
      */
+    private List<Object[]> rutasActivas = new ArrayList<>();
+    private List<Object[]> rutasDeshabilitadas = new ArrayList<>();
+    private boolean desplegarDeshabilitadas = false;
+
+    private String folioSel = "";
+    private String placaSel = "";
+    private String licenciaSel = "";
+    private String limiteSel = "";
+    private String precioSel = "";
+    private String estadoSel = "";    
+    
     public Rutas() {
         initComponents();
+        
+        MuestraText.poner(jTextField1, "Ej. RUT-NORTE-01");
+        MuestraText.poner(jTextField2, "Ej. 350.00");
+
+        recargarTodo();
     }
 
     /**
@@ -53,11 +75,11 @@ public class Rutas extends javax.swing.JPanel {
         jCheckBox4 = new javax.swing.JCheckBox();
         jCheckBox5 = new javax.swing.JCheckBox();
         jButton3 = new javax.swing.JButton();
-        jTextField3 = new javax.swing.JTextField();
         jComboBox4 = new javax.swing.JComboBox<>();
         jComboBox5 = new javax.swing.JComboBox<>();
         jComboBox6 = new javax.swing.JComboBox<>();
         jTextField4 = new javax.swing.JTextField();
+        jComboBox7 = new javax.swing.JComboBox<>();
 
         jPanel1.setBackground(new java.awt.Color(246, 243, 234));
 
@@ -84,12 +106,11 @@ public class Rutas extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
+        jTextField2.addActionListener(this::jTextField2ActionPerformed);
 
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -146,6 +167,11 @@ public class Rutas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 3, 22)); // NOI18N
@@ -157,11 +183,13 @@ public class Rutas extends javax.swing.JPanel {
         jButton1.setForeground(new java.awt.Color(246, 243, 234));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/eliminar.png"))); // NOI18N
         jButton1.setText("Eliminar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton2.setForeground(new java.awt.Color(38, 50, 56));
         jButton2.setText("Generar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel9.setBackground(new java.awt.Color(246, 243, 234));
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
@@ -177,38 +205,38 @@ public class Rutas extends javax.swing.JPanel {
         jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox1.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox1.setText("Placas nuevas");
+        jCheckBox1.addActionListener(this::jCheckBox1ActionPerformed);
 
         jCheckBox2.setBackground(new java.awt.Color(246, 243, 234));
         jCheckBox2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox2.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox2.setText("No. Licencia nuea");
+        jCheckBox2.addActionListener(this::jCheckBox2ActionPerformed);
 
         jCheckBox3.setBackground(new java.awt.Color(246, 243, 234));
         jCheckBox3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox3.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox3.setText("Lmt Carga nuevo");
+        jCheckBox3.addActionListener(this::jCheckBox3ActionPerformed);
 
         jCheckBox4.setBackground(new java.awt.Color(246, 243, 234));
         jCheckBox4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox4.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox4.setText("Nuevo costo de lista");
         jCheckBox4.setToolTipText("");
+        jCheckBox4.addActionListener(this::jCheckBox4ActionPerformed);
 
         jCheckBox5.setBackground(new java.awt.Color(246, 243, 234));
         jCheckBox5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jCheckBox5.setForeground(new java.awt.Color(38, 50, 56));
         jCheckBox5.setText("Estado ruta");
+        jCheckBox5.addActionListener(this::jCheckBox5ActionPerformed);
 
         jButton3.setBackground(new java.awt.Color(77, 182, 172));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(38, 50, 56));
         jButton3.setText("Actualizar");
-
-        jTextField3.setEditable(false);
-        jTextField3.setBackground(new java.awt.Color(246, 243, 234));
-        jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jComboBox4.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -229,7 +257,11 @@ public class Rutas extends javax.swing.JPanel {
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField4.setText("jTextField4");
+
+        jComboBox7.setBackground(new java.awt.Color(246, 243, 234));
+        jComboBox7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jComboBox7.setForeground(new java.awt.Color(35, 50, 56));
+        jComboBox7.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -268,10 +300,10 @@ public class Rutas extends javax.swing.JPanel {
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jCheckBox5)
                                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                                    .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 272, Short.MAX_VALUE)
-                                                    .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(jCheckBox3, javax.swing.GroupLayout.Alignment.LEADING))
+                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                    .addComponent(jTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 272, Short.MAX_VALUE)
+                                                    .addComponent(jCheckBox3)
+                                                    .addComponent(jComboBox7, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                                 .addGap(18, 18, 18)
                                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                                     .addComponent(jCheckBox4)
@@ -328,7 +360,7 @@ public class Rutas extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel9)
                                     .addComponent(jLabel10))
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -344,8 +376,8 @@ public class Rutas extends javax.swing.JPanel {
                                             .addComponent(jCheckBox2))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                            .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(jComboBox7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -353,9 +385,9 @@ public class Rutas extends javax.swing.JPanel {
                                         .addGap(9, 9, 9)
                                         .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                            .addComponent(jCheckBox3)
-                                            .addComponent(jCheckBox4))
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jCheckBox4)
+                                            .addComponent(jCheckBox3))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                             .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -395,6 +427,317 @@ public class Rutas extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        int fila = jTable1.getSelectedRow();
+        if (fila < 0) return;
+
+        int filaResumen = rutasActivas.size();
+
+        if (fila < filaResumen) {
+            pintarRutaEnActualizar(rutasActivas.get(fila));
+        } else if (fila == filaResumen) {
+            if (rutasDeshabilitadas.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No hay rutas deshabilitadas.", "Información", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            desplegarDeshabilitadas = !desplegarDeshabilitadas;
+            construirTabla();
+        } else {
+            int idxDes = fila - filaResumen - 1;
+            pintarRutaEnActualizar(rutasDeshabilitadas.get(idxDes));
+        }
+    }//GEN-LAST:event_jTable1MouseClicked
+
+    private void jCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox1ActionPerformed
+        if (folioSel.isEmpty()) { jCheckBox1.setSelected(false); return; }
+        if (jCheckBox1.isSelected()) {
+            cargarCombo(jComboBox7, new GestorSelects().obtenerDisponiblesRuta("VEHICULOS"), "Sin vehículos libres");
+            jComboBox7.setEnabled(true);
+        } else {
+            jComboBox7.setModel(new DefaultComboBoxModel<>(new String[]{placaSel}));
+            jComboBox7.setEnabled(false);
+        }
+    }//GEN-LAST:event_jCheckBox1ActionPerformed
+
+    private void jCheckBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox2ActionPerformed
+        if (folioSel.isEmpty()) { jCheckBox2.setSelected(false); return; }
+        if (jCheckBox2.isSelected()) {
+            cargarCombo(jComboBox4, new GestorSelects().obtenerDisponiblesRuta("REPARTIDORES"), "Sin repartidores libres");
+            jComboBox4.setEnabled(true);
+        } else {
+            jComboBox4.setModel(new DefaultComboBoxModel<>(new String[]{licenciaSel}));
+            jComboBox4.setEnabled(false);
+        }
+    }//GEN-LAST:event_jCheckBox2ActionPerformed
+
+    private void jCheckBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox3ActionPerformed
+        if (folioSel.isEmpty()) { jCheckBox3.setSelected(false); return; }
+        if (jCheckBox3.isSelected()) {
+            jTextField4.setText("");
+            jTextField4.setEditable(true);
+            jTextField4.requestFocus();
+        } else {
+            jTextField4.setText(limiteSel);
+            jTextField4.setEditable(false);
+        }
+    }//GEN-LAST:event_jCheckBox3ActionPerformed
+
+    private void jCheckBox4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox4ActionPerformed
+        if (folioSel.isEmpty()) { jCheckBox4.setSelected(false); return; }
+        if (jCheckBox4.isSelected()) {
+            cargarCombo(jComboBox5, new GestorSelects().obtenerDisponiblesRuta("PRECIOS"), "Sin tarifas activas");
+            jComboBox5.setEnabled(true);
+        } else {
+            jComboBox5.setModel(new DefaultComboBoxModel<>(new String[]{precioSel}));
+            jComboBox5.setEnabled(false);
+        }
+    }//GEN-LAST:event_jCheckBox4ActionPerformed
+
+    private void jCheckBox5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBox5ActionPerformed
+        if (folioSel.isEmpty()) { jCheckBox5.setSelected(false); return; }
+        if (jCheckBox5.isSelected()) {
+            jComboBox6.setEnabled(true);
+            if (estadoSel.equals("Deshabilitada")) {
+                jComboBox6.setSelectedItem("Activa");
+            }
+        } else {
+            jComboBox6.setSelectedItem(estadoSel);
+            jComboBox6.setEnabled(false);
+        }
+    }//GEN-LAST:event_jCheckBox5ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        String folio = jTextField1.getText().trim().toUpperCase();
+        String strLimite = jTextField2.getText().trim();
+
+        if (folio.isEmpty() || folio.startsWith("EJ.") || strLimite.isEmpty() || strLimite.startsWith("Ej.")) {
+            JOptionPane.showMessageDialog(this, "Ingresa el folio y el límite de carga.", "Campos requeridos", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String opVeh = jComboBox1.getSelectedItem().toString();
+        String opRep = jComboBox2.getSelectedItem().toString();
+        String opPre = jComboBox3.getSelectedItem().toString();
+
+        if (opVeh.startsWith("Sin ") || opRep.startsWith("Sin ") || opPre.startsWith("Sin ")) {
+            JOptionPane.showMessageDialog(this, "Necesitas al menos un vehículo libre, un repartidor libre y una tarifa activa.", "Recursos insuficientes", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        double limite;
+        try {
+            limite = Double.parseDouble(strLimite);
+            if (limite <= 0) throw new NumberFormatException();
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Ingresa un límite de carga numérico mayor a 0.", "Formato incorrecto", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String placa    = opVeh.split(" \\(")[0].trim();
+        String licencia = opRep.split(" - ")[0].trim();
+        int idPrecio    = Integer.parseInt(opPre.split(" - ")[0].trim());
+
+        if (new GestorInserts().crearRuta(folio, placa, licencia, idPrecio, limite)) {
+            JOptionPane.showMessageDialog(this, "Ruta " + folio + " creada y activada.", "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+            MuestraText.poner(jTextField1, "Ej. RUT-NORTE-01");
+            MuestraText.poner(jTextField2, "Ej. 350.00");
+            recargarTodo();
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        if (folioSel.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero una ruta de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "¿Deshabilitar la ruta " + folioSel + "?\nEl vehículo y repartidor quedarán Libres.", "Confirmar Baja", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (new GestorDelete().eliminarRuta(folioSel)) {
+                JOptionPane.showMessageDialog(this, "Ruta " + folioSel + " deshabilitada.", "Baja Exitosa", JOptionPane.INFORMATION_MESSAGE);
+                recargarTodo();
+            }
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        if (folioSel.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Selecciona primero una ruta de la tabla.", "Selección requerida", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!jCheckBox1.isSelected() && !jCheckBox2.isSelected() && !jCheckBox3.isSelected() && !jCheckBox4.isSelected() && !jCheckBox5.isSelected()) {
+            JOptionPane.showMessageDialog(this, "Marca al menos una casilla para actualizar.", "Sin cambios", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Comprobación lógica obligatoria para rutas deshabilitadas
+        if (estadoSel.equals("Deshabilitada")) {
+            if (!jCheckBox5.isSelected() || !jComboBox6.getSelectedItem().toString().equals("Activa")) {
+                JOptionPane.showMessageDialog(this, "Esta ruta está Deshabilitada.\nPara actualizarla debes marcar 'Estado ruta' y cambiarla a 'Activa'.", "Reactivación requerida", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
+
+        String placaNueva = null;
+        if (jCheckBox1.isSelected()) {
+            String op = jComboBox7.getSelectedItem().toString();
+            if (op.startsWith("Sin ")) {
+                JOptionPane.showMessageDialog(this, "No hay vehículos libres disponibles.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            placaNueva = op.split(" \\(")[0].trim();
+        }
+
+        String licNueva = null;
+        if (jCheckBox2.isSelected()) {
+            String op = jComboBox4.getSelectedItem().toString();
+            if (op.startsWith("Sin ")) {
+                JOptionPane.showMessageDialog(this, "No hay repartidores libres disponibles.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            licNueva = op.split(" - ")[0].trim();
+        }
+
+        Double limiteNuevo = null;
+        if (jCheckBox3.isSelected()) {
+            try {
+                limiteNuevo = Double.parseDouble(jTextField4.getText().trim());
+                if (limiteNuevo <= 0) throw new NumberFormatException();
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Ingresa un límite de carga válido mayor a 0.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
+        Integer idPrecioNuevo = null;
+        if (jCheckBox4.isSelected()) {
+            String op = jComboBox5.getSelectedItem().toString();
+            if (op.startsWith("Sin ")) {
+                JOptionPane.showMessageDialog(this, "No hay tarifas activas disponibles.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            idPrecioNuevo = Integer.parseInt(op.split(" - ")[0].trim());
+        }
+
+        String estadoNuevo = jCheckBox5.isSelected() ? jComboBox6.getSelectedItem().toString() : null;
+
+        if (new GestorUpadates().actualizarRuta(folioSel, placaNueva, licNueva, limiteNuevo, idPrecioNuevo, estadoNuevo)) {
+            JOptionPane.showMessageDialog(this, "Ruta " + folioSel + " actualizada correctamente.", "Actualización Exitosa", JOptionPane.INFORMATION_MESSAGE);
+            recargarTodo();
+        }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField2ActionPerformed
+
+    
+    private void recargarTodo() {
+        GestorSelects gestorSel = new GestorSelects();
+
+        cargarCombo(jComboBox1, gestorSel.obtenerDisponiblesRuta("VEHICULOS"), "Sin vehículos libres");
+        cargarCombo(jComboBox2, gestorSel.obtenerDisponiblesRuta("REPARTIDORES"), "Sin repartidores libres");
+        cargarCombo(jComboBox3, gestorSel.obtenerDisponiblesRuta("PRECIOS"), "Sin tarifas activas");
+
+        rutasActivas = gestorSel.obtenerRutasPorEstado(true);
+        rutasDeshabilitadas = gestorSel.obtenerRutasPorEstado(false);
+
+        construirTabla();
+        limpiarPanelActualizar();
+    }
+    
+    private void cargarCombo(javax.swing.JComboBox<String> combo, List<String> items, String textoVacio) {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        if (items.isEmpty()) {
+            model.addElement(textoVacio);
+        } else {
+            for (String item : items) {
+                model.addElement(item);
+            }
+        }
+        combo.setModel(model);
+    }
+
+    private void construirTabla() {
+        String[] columnas = {"Folio", "Placas", "Licencia", "Carga / Límite", "Tarifa"};
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        for (Object[] r : rutasActivas) {
+            modelo.addRow(new Object[]{r[0], r[1], r[2], r[3], r[4]});
+        }
+
+        String flecha = desplegarDeshabilitadas ? "▼ " : "▶ ";
+        modelo.addRow(new Object[]{
+            flecha + "Deshabilitadas (" + rutasDeshabilitadas.size() + ")", "", "", "", ""
+        });
+
+        if (desplegarDeshabilitadas) {
+            for (Object[] r : rutasDeshabilitadas) {
+                modelo.addRow(new Object[]{r[0], "", "", "", ""});
+            }
+        }
+
+        jTable1.setModel(modelo);
+    }
+
+    private void limpiarPanelActualizar() {
+        folioSel = ""; placaSel = ""; licenciaSel = "";
+        limiteSel = ""; precioSel = ""; estadoSel = "";
+
+        jLabel10.setText("---");
+        jTextField4.setText("");
+        jTextField4.setEditable(false);
+
+        jCheckBox1.setSelected(false);
+        jCheckBox2.setSelected(false);
+        jCheckBox3.setSelected(false);
+        jCheckBox4.setSelected(false);
+        jCheckBox5.setSelected(false);
+
+        jComboBox7.setModel(new DefaultComboBoxModel<>(new String[]{""}));
+        jComboBox4.setModel(new DefaultComboBoxModel<>(new String[]{""}));
+        jComboBox5.setModel(new DefaultComboBoxModel<>(new String[]{""}));
+
+        jComboBox7.setEnabled(false);
+        jComboBox4.setEnabled(false);
+        jComboBox5.setEnabled(false);
+        jComboBox6.setEnabled(false);
+    }
+
+    private void pintarRutaEnActualizar(Object[] r) {
+        folioSel    = r[0].toString();
+        placaSel    = r[1].toString();
+        licenciaSel = r[2].toString();
+        precioSel   = r[4].toString();
+        limiteSel   = String.format("%.2f", (Double) r[5]);
+        estadoSel   = r[6].toString();
+
+        jLabel10.setText(folioSel);
+        jComboBox7.setModel(new DefaultComboBoxModel<>(new String[]{placaSel}));
+        jComboBox4.setModel(new DefaultComboBoxModel<>(new String[]{licenciaSel}));
+        jTextField4.setText(limiteSel);
+        jComboBox5.setModel(new DefaultComboBoxModel<>(new String[]{precioSel}));
+        jComboBox6.setSelectedItem(estadoSel);
+
+        jCheckBox1.setSelected(false);
+        jCheckBox2.setSelected(false);
+        jCheckBox3.setSelected(false);
+        jCheckBox4.setSelected(false);
+        jCheckBox5.setSelected(false);
+
+        jComboBox7.setEnabled(false);
+        jComboBox4.setEnabled(false);
+        jTextField4.setEditable(false);
+        jComboBox5.setEnabled(false);
+        jComboBox6.setEnabled(false);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
@@ -411,6 +754,7 @@ public class Rutas extends javax.swing.JPanel {
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JComboBox<String> jComboBox5;
     private javax.swing.JComboBox<String> jComboBox6;
+    private javax.swing.JComboBox<String> jComboBox7;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
@@ -427,7 +771,6 @@ public class Rutas extends javax.swing.JPanel {
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     // End of variables declaration//GEN-END:variables
 }

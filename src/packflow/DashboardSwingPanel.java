@@ -28,6 +28,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.util.List;
 import javax.swing.table.TableCellRenderer;
 
 public class DashboardSwingPanel extends JPanel{
@@ -40,6 +41,9 @@ public class DashboardSwingPanel extends JPanel{
 
     private final JTable tablaRutas;
     private final DefaultTableModel modelo;
+    private final JLabel lblKpiSaturada = new JLabel("---");
+    private final JLabel lblKpiPaquetes = new JLabel("0 paquetes");
+    private final JLabel lblKpiActivas  = new JLabel("0 rutas");
     private BiConsumer<String, String> listenerSeleccionRuta;
 
     public DashboardSwingPanel() {
@@ -48,7 +52,6 @@ public class DashboardSwingPanel extends JPanel{
         setBorder(new EmptyBorder(14, 14, 14, 14));
         setPreferredSize(new Dimension(560, 360));
 
-        // 1. Parte superior: Título + 3 Tarjetas KPI
         JPanel pnlSuperior = new JPanel(new BorderLayout(0, 10));
         pnlSuperior.setBackground(FONDO);
 
@@ -59,23 +62,15 @@ public class DashboardSwingPanel extends JPanel{
 
         JPanel pnlKPIs = new JPanel(new GridLayout(1, 3, 10, 0));
         pnlKPIs.setBackground(FONDO);
-        pnlKPIs.add(crearTarjetaKPI("RUTA MÁS SATURADA", "RUTA-SUR-01 (92%)", ACENTO));
-        pnlKPIs.add(crearTarjetaKPI("PAQUETES ASIGNADOS", "50 paquetes", PRIMARIO));
-        pnlKPIs.add(crearTarjetaKPI("UNIDADES ACTIVAS", "4 rutas", SECUNDARIO));
+        pnlKPIs.add(crearTarjetaKPI("RUTA MÁS SATURADA", lblKpiSaturada, ACENTO));
+        pnlKPIs.add(crearTarjetaKPI("PAQUETES ASIGNADOS", lblKpiPaquetes, PRIMARIO));
+        pnlKPIs.add(crearTarjetaKPI("UNIDADES ACTIVAS", lblKpiActivas, SECUNDARIO));
         pnlSuperior.add(pnlKPIs, BorderLayout.CENTER);
 
         add(pnlSuperior, BorderLayout.NORTH);
 
-        // 2. Centro: Tabla visual con barras de ocupación (datos de muestra)
         String[] columnas = {"Folio Ruta", "Conductor", "Paquetes", "Carga (kg)", "Ocupación"};
-        Object[][] datosPrueba = {
-            {"RUTA-SUR-01", "J. Pérez", 18, "23.0 / 25.0 kg", 92},
-            {"RUTA-OTE-04", "A. Díaz",  15, "20.2 / 25.0 kg", 81},
-            {"RUTA-NTE-02", "M. López", 12, "17.0 / 25.0 kg", 68},
-            {"RUTA-CEN-03", "C. Ruiz",   5, "7.5 / 25.0 kg",  30}
-        };
-
-        modelo = new DefaultTableModel(datosPrueba, columnas) {
+        modelo = new DefaultTableModel(columnas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -93,7 +88,6 @@ public class DashboardSwingPanel extends JPanel{
         tablaRutas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tablaRutas.getTableHeader().setReorderingAllowed(false);
 
-        // Estilo del encabezado (compatible con Nimbus)
         DefaultTableCellRenderer headerRenderer = new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value,
@@ -115,17 +109,14 @@ public class DashboardSwingPanel extends JPanel{
         tablaRutas.getTableHeader().setDefaultRenderer(headerRenderer);
         tablaRutas.getTableHeader().setPreferredSize(new Dimension(0, 34));
 
-        // Centrar columnas de paquetes y carga
         DefaultTableCellRenderer centro = new DefaultTableCellRenderer();
         centro.setHorizontalAlignment(SwingConstants.CENTER);
         tablaRutas.getColumnModel().getColumn(2).setCellRenderer(centro);
         tablaRutas.getColumnModel().getColumn(3).setCellRenderer(centro);
 
-        // Barra de progreso visual en la última columna
         tablaRutas.getColumnModel().getColumn(4).setCellRenderer(new BarraOcupacionRenderer());
         tablaRutas.getColumnModel().getColumn(4).setPreferredWidth(150);
 
-        // Evento al hacer clic en una fila
         tablaRutas.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting() && tablaRutas.getSelectedRow() != -1 && listenerSeleccionRuta != null) {
                 int fila = tablaRutas.getSelectedRow();
@@ -140,7 +131,6 @@ public class DashboardSwingPanel extends JPanel{
         scrollTabla.getViewport().setBackground(Color.WHITE);
         add(scrollTabla, BorderLayout.CENTER);
 
-        // 3. Pie: Leyenda con indicadores de color reales
         JLabel lblLeyenda = new JLabel(
                 "<html><b>Semáforo:</b> &nbsp;"
                 + "<span style='color:#4DB6AC;'>&#9632;</span> Disponible (&lt;60%) &nbsp;&nbsp;"
@@ -153,7 +143,7 @@ public class DashboardSwingPanel extends JPanel{
         add(lblLeyenda, BorderLayout.SOUTH);
     }
 
-    private JPanel crearTarjetaKPI(String titulo, String valor, Color colorBorde) {
+    private JPanel crearTarjetaKPI(String titulo, JLabel lblValor, Color colorBorde) {
         JPanel card = new JPanel(new BorderLayout(0, 4));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
@@ -165,32 +155,51 @@ public class DashboardSwingPanel extends JPanel{
         lblT.setFont(new Font("Segoe UI", Font.BOLD, 10));
         lblT.setForeground(Color.decode("#546E7A"));
 
-        JLabel lblV = new JLabel(valor);
-        lblV.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblV.setForeground(TEXTO);
+        lblValor.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblValor.setForeground(TEXTO);
 
         card.add(lblT, BorderLayout.NORTH);
-        card.add(lblV, BorderLayout.CENTER);
+        card.add(lblValor, BorderLayout.CENTER);
         return card;
+    }
+
+    public void actualizarDashboard() {
+        List<Object[]> rutas = new GestorSelects().obtenerDatosDashboardRutas();
+        modelo.setRowCount(0);
+
+        int totalPaquetes = 0;
+        for (Object[] fila : rutas) {
+            modelo.addRow(fila);
+            totalPaquetes += (Integer) fila[2];
+        }
+
+        if (rutas.isEmpty()) {
+            lblKpiSaturada.setText("Sin rutas");
+        } else {
+            Object[] top = rutas.get(0);
+            lblKpiSaturada.setText(top[0] + " (" + top[4] + "%)");
+        }
+
+        lblKpiPaquetes.setText(totalPaquetes + (totalPaquetes == 1 ? " paquete" : " paquetes"));
+        lblKpiActivas.setText(rutas.size() + (rutas.size() == 1 ? " ruta" : " rutas"));
     }
 
     public void setOnRutaSeleccionada(BiConsumer<String, String> listener) {
         this.listenerSeleccionRuta = listener;
     }
 
-    // Renderizador nativo de JProgressBar compatible con Nimbus
     private static class BarraOcupacionRenderer extends JProgressBar implements TableCellRenderer {
         public BarraOcupacionRenderer() {
             super(0, 100);
             setUI(new BasicProgressBarUI() {
                 @Override
                 protected Color getSelectionBackground() {
-                    return TEXTO;       // Texto sobre el fondo crema
+                    return TEXTO;
                 }
 
                 @Override
                 protected Color getSelectionForeground() {
-                    return Color.WHITE; // Texto sobre la barra llena
+                    return Color.WHITE;
                 }
             });
             setStringPainted(true);
