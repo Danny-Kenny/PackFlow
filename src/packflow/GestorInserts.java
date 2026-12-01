@@ -18,17 +18,16 @@ public class GestorInserts {
     PackFlow BD = new PackFlow();
     Connection cone = BD.getConnection();
     
-    public double cotizarEnvio(String cp, String tipoPaq, double peso, double largo, double ancho, double alto, String manejo, String entrega){
-        String sql = "{CALL pa_cotizar_envio(?, ?, ?, ?, ?, ?, ?, ?)}";
+    public double cotizarEnvio(String cp, double peso, double largo, double ancho, double alto, String manejo, String entrega){
+        String sql = "{CALL pa_cotizar_envio(?, ?, ?, ?, ?, ?, ?)}";
         try (CallableStatement star = cone.prepareCall(sql)) {
             star.setString(1, cp);
-            star.setString(2, tipoPaq);
-            star.setDouble(3, peso);
-            star.setDouble(4, largo);
-            star.setDouble(5, ancho);
-            star.setDouble(6, alto);
-            star.setString(7, manejo);
-            star.setString(8, entrega);
+            star.setDouble(2, peso);
+            star.setDouble(3, largo);
+            star.setDouble(4, ancho);
+            star.setDouble(5, alto);
+            star.setString(6, manejo);
+            star.setString(7, entrega);
 
             try (ResultSet rs = star.executeQuery()) {
                 if (rs.next()) {

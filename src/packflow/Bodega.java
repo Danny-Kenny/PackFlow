@@ -18,7 +18,7 @@ public class Bodega extends javax.swing.JPanel {
     public Bodega() {
         initComponents();
         
-        MuestraText.poner(jTextField1, "PF-202600001");
+        MuestraText.poner(jTextField1, "PF-202400431");
         MuestraText.poner(jTextField2, "PF-202400431");
         jTextField3.setText("");        
         cargarTabla(null, null);
@@ -390,7 +390,7 @@ public class Bodega extends javax.swing.JPanel {
         String fila    = jComboBox2.getSelectedItem().toString();
         String espacio = jComboBox3.getSelectedItem().toString();
         
-        if (guia.isEmpty() || guia.equals("PF-202600001")) {
+        if (guia.isEmpty() || guia.equals("PF-202400431")) {
             JOptionPane.showMessageDialog(this,
                     "Ingresa el número de guía a almacenar.",
                     "Campo requerido", JOptionPane.WARNING_MESSAGE);
@@ -407,7 +407,12 @@ public class Bodega extends javax.swing.JPanel {
             return;
         }
         
-        String estadoActual = envio.get("Estado_Env");
+        String estadoActual = envio.get("estado");        
+        
+        if (estadoActual == null) {
+            JOptionPane.showMessageDialog(this, "No se pudo obtener el estado actual de la guía: " + guia, "Error de datos", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         
         switch (estadoActual) {
             case "Recibido" -> {

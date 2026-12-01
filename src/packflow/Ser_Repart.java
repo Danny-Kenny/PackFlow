@@ -45,7 +45,7 @@ public class Ser_Repart extends javax.swing.JPanel {
         jButton5.setBackground(new java.awt.Color(77, 182, 172));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jButton5.setForeground(new java.awt.Color(38, 50, 56));
-        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/finally.png"))); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/entrega.png"))); // NOI18N
         jButton5.setText("  Entegas");
         jButton5.addActionListener(this::jButton5ActionPerformed);
 

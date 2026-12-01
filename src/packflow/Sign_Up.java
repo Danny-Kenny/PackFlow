@@ -22,6 +22,7 @@ public class Sign_Up extends javax.swing.JPanel {
     public Sign_Up(Contenedor contenedor) {
         initComponents();
         this.contenedor = contenedor;
+        caracterOriginal = jPasswordField1.getEchoChar();
         MuestraText.poner(jTextField1, "Paterno Materno Nombres");
         MuestraText.poner(jTextField2, "ejemplo@packflow.com");      
     }
@@ -86,12 +87,10 @@ public class Sign_Up extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(35, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(35, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jComboBox1.setBackground(new java.awt.Color(246, 243, 234));
         jComboBox1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
@@ -101,12 +100,10 @@ public class Sign_Up extends javax.swing.JPanel {
         jPasswordField1.setBackground(new java.awt.Color(246, 243, 234));
         jPasswordField1.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jPasswordField1.setForeground(new java.awt.Color(35, 50, 56));
-        jPasswordField1.setText("jPasswordField1");
 
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(35, 50, 56));
-        jTextField3.setText("jTextField3");
         jTextField3.addActionListener(this::jTextField3ActionPerformed);
 
         jButton1.setBackground(new java.awt.Color(77, 182, 172));
@@ -187,10 +184,11 @@ public class Sign_Up extends javax.swing.JPanel {
                 .addGap(30, 30, 30)
                 .addComponent(jLabel6)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton3, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton1)))
                 .addGap(18, 18, 18))
         );
 
@@ -213,13 +211,13 @@ public class Sign_Up extends javax.swing.JPanel {
     }//GEN-LAST:event_jTextField3ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        if (passVisible){
+        if (passVisible) {
             jPasswordField1.setEchoChar(caracterOriginal);
-            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojo.png")));
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png")));
             passVisible = false;
         } else {
-            jPasswordField1.setEchoChar((char)0);
-            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojos-cruzados.png")));
+            jPasswordField1.setEchoChar((char) 0);
+            jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/ojo.png")));
             passVisible = true;
         }
     }//GEN-LAST:event_jButton3ActionPerformed

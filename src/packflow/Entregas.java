@@ -89,7 +89,6 @@ public class Entregas extends javax.swing.JPanel {
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
 
         jButton1.setBackground(new java.awt.Color(246, 243, 234));
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Iconos/busqueda.png"))); // NOI18N
@@ -323,7 +322,6 @@ public class Entregas extends javax.swing.JPanel {
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jButton5.setForeground(new java.awt.Color(38, 50, 56));
         jButton5.setText("Entregar y Validar");
-        jButton5.setActionCommand("Entregar y Validar");
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
         jButton4.setBackground(new java.awt.Color(246, 243, 234));

@@ -82,7 +82,7 @@ public class Contenedor extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jButton1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 467, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 640, Short.MAX_VALUE)
                 .addComponent(jButton4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -110,7 +110,7 @@ public class Contenedor extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 595, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 604, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -128,7 +128,6 @@ public class Contenedor extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        configurarRol();
         if (!confirmarSalidaEnvio()) return;
         mostrarPanel(new Inicio(this));
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -213,9 +212,10 @@ public class Contenedor extends javax.swing.JFrame {
     public void mostrarPanel(javax.swing.JPanel panel){
         javax.swing.JPanel wrapper = new javax.swing.JPanel(new java.awt.GridBagLayout());
         wrapper.setBackground(new java.awt.Color(246, 243, 234));
-        wrapper.add(panel);
-        
-        jScrollPane1.setViewportView(panel);
+        wrapper.add(panel, new java.awt.GridBagConstraints());
+
+        jScrollPane1.getViewport().setBackground(new java.awt.Color(246, 243, 234));
+        jScrollPane1.setViewportView(wrapper); // <--- Aquí estaba "panel" en lugar de "wrapper"
         jScrollPane1.getVerticalScrollBar().setValue(0);
         jScrollPane1.getHorizontalScrollBar().setValue(0);
         jScrollPane1.revalidate();
@@ -248,7 +248,7 @@ public class Contenedor extends javax.swing.JFrame {
             }
             case "Repartidor" -> {
                 jButton4.setText("Entregas");
-                jButton3.setText("Incidencias");
+                jButton3.setText("Ticket");
             }
             case "Administrador" ->{
                 jButton4.setText("Reportes");

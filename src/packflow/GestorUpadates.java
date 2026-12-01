@@ -234,4 +234,23 @@ public class GestorUpadates {
             return false;
         }
     }
+    
+    public boolean reiniciarCargaRuta(String folioRuta) {
+        String sql = "{CALL pa_reinicio_rutas_cargo(?)}";
+
+        try (CallableStatement star = cone.prepareCall(sql)) {
+            if (folioRuta == null || folioRuta.trim().isEmpty()) {
+                star.setNull(1, java.sql.Types.VARCHAR); // Aplica a TODAS las rutas activas
+            } else {
+                star.setString(1, folioRuta.trim());     // Aplica solo a la ruta seleccionada
+            }
+
+            star.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al realizar corte de carga: " + e.getMessage(),
+                    "Error BD", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+    }
 }

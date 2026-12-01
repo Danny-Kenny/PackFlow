@@ -115,7 +115,6 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="38" green="32" red="26" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="jTextField3"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="jButton1">
@@ -765,7 +764,6 @@
                       <Color blue="38" green="32" red="26" type="rgb"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Entregar y Validar"/>
-                    <Property name="actionCommand" type="java.lang.String" value="Entregar y Validar"/>
                   </Properties>
                   <Events>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton5ActionPerformed"/>

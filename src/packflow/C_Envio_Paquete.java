@@ -8,6 +8,8 @@ package packflow;
  *
  * @author Danny
  */
+import javax.swing.JOptionPane;
+
 public class C_Envio_Paquete extends javax.swing.JPanel {
 
     /**
@@ -116,7 +118,6 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jTextField1.setBackground(new java.awt.Color(246, 243, 234));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField1.setText("jTextField1");
 
         jLabel3.setBackground(new java.awt.Color(246, 243, 234));
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -126,7 +127,6 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jTextField2.setBackground(new java.awt.Color(246, 243, 234));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField2.setText("jTextField2");
 
         jLabel4.setBackground(new java.awt.Color(246, 243, 234));
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -136,7 +136,6 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jTextField3.setBackground(new java.awt.Color(246, 243, 234));
         jTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField3.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField3.setText("jTextField3");
 
         jLabel5.setBackground(new java.awt.Color(246, 243, 234));
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -147,7 +146,6 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jTextField4.setBackground(new java.awt.Color(246, 243, 234));
         jTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextField4.setForeground(new java.awt.Color(38, 50, 56));
-        jTextField4.setText("jTextField4");
 
         jLabel6.setBackground(new java.awt.Color(246, 243, 234));
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -203,13 +201,13 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel3)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(jLabel5)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jTextField2)
+                                    .addComponent(jTextField3)
+                                    .addComponent(jTextField4))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -304,33 +302,29 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jLabel17.setBackground(new java.awt.Color(246, 243, 234));
         jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel17.setText("jLabel17");
 
         jLabel18.setBackground(new java.awt.Color(246, 243, 234));
         jLabel18.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel18.setText("jLabel18");
+        jLabel18.setToolTipText("");
 
         jLabel19.setBackground(new java.awt.Color(246, 243, 234));
         jLabel19.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel19.setText("jLabel19");
 
         jLabel20.setBackground(new java.awt.Color(246, 243, 234));
         jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel20.setText("jLabel20");
 
         jLabel21.setBackground(new java.awt.Color(246, 243, 234));
         jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(38, 50, 56));
-        jLabel21.setText("jLabel21");
 
         jLabel22.setBackground(new java.awt.Color(246, 243, 234));
         jLabel22.setFont(new java.awt.Font("Segoe UI", 3, 20)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(201, 162, 39));
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel22.setText("jLabel22");
+        jLabel22.setText("...");
 
         jButton2.setBackground(new java.awt.Color(77, 182, 172));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -529,9 +523,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         String txtAlto  = jTextField4.getText().trim();
 
         if (txtPeso.isEmpty() || txtLargo.isEmpty() || txtAncho.isEmpty() || txtAlto.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Completa el peso y las dimensiones del paquete.",
-                    "Campos vacíos", javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Completa el peso y las dimensiones del paquete.", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -541,27 +533,20 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
             calcAncho = Double.parseDouble(txtAncho);
             calcAlto  = Double.parseDouble(txtAlto);
         } catch (NumberFormatException e) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Ingresa solo valores numéricos en peso y medidas.",
-                    "Dato inválido", javax.swing.JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Ingresa solo valores numéricos en peso y medidas.", "Dato inválido", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         if (calcPeso <= 0 || calcLargo < 0 || calcAncho < 0 || calcAlto < 0) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "El peso debe ser mayor a 0 y las medidas no pueden ser negativas.",
-                    "Dato inválido", javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "El peso debe ser mayor a 0 y las medidas no pueden ser negativas.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        // Consultar tarifa base del C.P. de destino guardado en EnvioTemp
         GestorSelects gestorSel = new GestorSelects();
         java.util.Map<String, String> tarifa = gestorSel.obtenerTarifaPorCP(EnvioTemp.cpDes);
 
         if (tarifa == null) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Por el momento no se tiene servicio en el C.P. destino (" + EnvioTemp.cpDes + ").",
-                    "Sin cobertura", javax.swing.JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Por el momento no se tiene servicio en el C.P. destino (" + EnvioTemp.cpDes + ").", "Sin cobertura", JOptionPane.WARNING_MESSAGE);
             jButton2.setEnabled(false);
             jButton3.setEnabled(false);
             return;
@@ -619,7 +604,7 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         String prioridad = jComboBox2.getSelectedItem().toString();
         String manejo    = jComboBox3.getSelectedItem().toString();
 
-        // 1. Generar PIN y ejecutar PA 4 (ÚNICO INSERT)
+        // Generar PIN y ejecutar PA 4
         int numeroPin = 1000 + new java.util.Random().nextInt(9000);
         pinGenerado = String.valueOf(numeroPin);
         String pinHash = org.mindrot.jbcrypt.BCrypt.hashpw(pinGenerado, org.mindrot.jbcrypt.BCrypt.gensalt());
@@ -635,7 +620,6 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
             return;
         }
 
-        // 2. Bloquear edición, Calcular, Regresar y el propio botón Recibo
         reciboGenerado = true;
         jComboBox1.setEnabled(false);
         jComboBox2.setEnabled(false);
@@ -645,10 +629,9 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
         jTextField3.setEditable(false);
         jTextField4.setEditable(false);
         jButton1.setEnabled(false); // Calcular
-        jButton2.setEnabled(false); // Recibo (solo 1 vez)
+        jButton2.setEnabled(false); // Recibo
         jButton4.setEnabled(false); // Regresar
 
-        // 3. Enviar correo de Recibo (con PIN y RFC si existe)
         final String correoRem = EnvioTemp.correoRem;
         final String nomRem    = EnvioTemp.nomRem;
         final String nomDes    = EnvioTemp.nomDes;
@@ -663,23 +646,12 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
                 tipoPaq, prioridad, manejo, calcValZona, calcExceso, calcManejo, calcTotal
         )).start();
 
-        // 4. Si solicitó factura, ahora sí habilitamos el botón Factura
         if (EnvioTemp.requiereFactura) {
             jButton3.setEnabled(true);
-        }
-
-        String resumen = "RECIBO GENERADO\n\n"
-                + "Número de Guía: " + guiaGenerada + "\n"
-                + "PIN de Entrega: " + pinGenerado + " (enviado a " + correoRem + ")\n"
-                + "Remitente: " + nomRem + "\n"
-                + "Destinatario: " + nomDes + "\n"
-                + (rfc != null ? "RFC Facturación: " + rfc + "\n" : "")
-                + String.format("Total Pagado: $ %.2f MXN", calcTotal);
-
-        javax.swing.JOptionPane.showMessageDialog(this, resumen,
-                "Envío Registrado", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-
-        verificarFinalizacion();
+        }       
+        JOptionPane.showMessageDialog(this, "Se ha mandado el recibo a su correo electronico", "Comprobante Enviado", JOptionPane.INFORMATION_MESSAGE);
+        
+            verificarFinalizacion();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -702,21 +674,15 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
                 tipoPaq, prioridad, manejo, calcTotal
         )).start();
 
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "FACTURA CFDI 4.0 GENERADA\n\n"
-                + "Folio Fiscal (UUID): " + uuid + "\n"
-                + "Guía: " + guiaGenerada + "\n"
-                + "RFC Receptor: " + rfcRem + "\n"
-                + "Enviada al correo: " + correoRem,
-                "Factura Enviada", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Se ha mandado la factura a su correo electronico", "Comprobante Enviado", JOptionPane.INFORMATION_MESSAGE);
 
         verificarFinalizacion();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        int confirma = javax.swing.JOptionPane.showConfirmDialog(this,
+        int confirma = JOptionPane.showConfirmDialog(this,
                 "¿Seguro que deseas cancelar el envío? Se perderán los datos capturados.",
-                "Cancelar Envío", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.WARNING_MESSAGE);
+                "Cancelar Envío", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
         if (confirma == javax.swing.JOptionPane.YES_OPTION) {
             EnvioTemp.limpiar();
@@ -736,11 +702,10 @@ public class C_Envio_Paquete extends javax.swing.JPanel {
 
         if (listo) {
             jButton5.setVisible(true);
+            jButton5.setEnabled(true);
             EnvioTemp.enProceso = false;
         }
     }
-    
-
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

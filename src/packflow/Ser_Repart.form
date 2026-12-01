@@ -81,7 +81,7 @@
           <Color blue="38" green="32" red="26" type="rgb"/>
         </Property>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/Iconos/finally.png"/>
+          <Image iconType="3" name="/Iconos/entrega.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="  Entegas"/>
       </Properties>
